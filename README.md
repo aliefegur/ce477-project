@@ -22,19 +22,7 @@ This script will download the dataset using `kagglehub` and copy it into the `/d
 Then, you are ready to perform data analysis.
 
 ## Required Python Packages
-Python Version: `3.12`
-- `certifi`
-- `charset-normalizer`
-- `idna`
+Python Version: `3.13`
 - `kagglehub`
 - `numpy`
-- `packaging`
 - `pandas`
-- `python-dateutil`
-- `pytz`
-- `pyyaml`
-- `requests`
-- `six`
-- `tqdm`
-- `tzdata`
-- `urllib3`
