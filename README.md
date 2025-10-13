@@ -16,7 +16,7 @@ Our primary aims in the study,
 3. Airbnb suggestion for the clients in given criteria
 
 ## Getting Started
-To start data analysis, you have to download the database. To achieve that, you can run `dataset-downloader.py` script.
+To start data analysis, you have to download the dataset. To achieve that, you can run `dataset-downloader.py` script.
 This script will download the dataset using `kagglehub` and copy it into the `/datasets` folder.
 
 Then, you are ready to perform data analysis.
