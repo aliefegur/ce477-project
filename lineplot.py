@@ -42,7 +42,7 @@ try:
     print("Preparing data for time-series plots...")
     df_time = df.dropna(subset=['host_since', 'daily_price'])
 
-    df_time = df_time.set_indx('host_since')
+    df_time = df_time.set_index('host_since')
 
     if df_time.empty:
         print("Warning: No valid time-series data found after removing missing dates/prices.")
