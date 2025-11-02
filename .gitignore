@@ -1,2 +1,5 @@
 # Do not include datasets in the repository
 datasets/
+
+# Jupyter notebook cache
+.ipynb_checkpoints/
