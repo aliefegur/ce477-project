@@ -22,7 +22,9 @@ This script will download the dataset using `kagglehub` and copy it into the `/d
 Then, you are ready to perform data analysis.
 
 ## Required Python Packages
-Python Version: `3.13`
+Python Version: `3.9`
 - `kagglehub`
 - `numpy`
 - `pandas`
+- `geopandas`
+- `contextily`
