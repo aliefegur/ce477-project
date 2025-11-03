@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LaTeX Compile",
+      "type": "shell",
+      "command": "pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

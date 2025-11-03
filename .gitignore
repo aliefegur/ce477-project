@@ -4,8 +4,5 @@ datasets/
 # Jupyter notebook cache
 .ipynb_checkpoints/
 
-# Visual Studio Code files
-.vscode/
-
 # For data visualization
 .png
