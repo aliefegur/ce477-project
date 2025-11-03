@@ -6,3 +6,6 @@ datasets/
 
 # Visual Studio Code files
 .vscode/
+
+# For data visualization
+.png
