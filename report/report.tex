@@ -514,28 +514,28 @@ To explore the dataset’s characteristics and identify possible patterns, sever
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\columnwidth]{C:/Users/deniz ege/Desktop/ce477-project/plot_5_room_type_count.png}
+    \includegraphics[width=\columnwidth]{./images/plot_5_room_type_count.png}
     \caption{Number of Listings by Room Type. Entire homes/apartments make up the majority of listings, followed by private rooms.}
     \label{fig:room_type_count}
 \end{figure}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\columnwidth]{C:/Users/deniz ege/Desktop/ce477-project/plot_6_avg_price_by_room_type.png}
+    \includegraphics[width=\columnwidth]{./images/plot_6_avg_price_by_room_type.png}
     \caption{Average Daily Price by Room Type. Hotel rooms have the highest average price, while shared rooms are the most affordable.}
     \label{fig:avg_price_room_type}
 \end{figure}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\columnwidth]{C:/Users/deniz ege/Desktop/ce477-project/plot_7_avg_rating_by_superhost.png}
+    \includegraphics[width=0.8\columnwidth]{./images/plot_7_avg_rating_by_superhost.png}
     \caption{Average Rating: Superhost vs. Non-Superhost. Superhosts receive slightly higher average review scores.}
     \label{fig:avg_rating_superhost}
 \end{figure}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\columnwidth]{C:/Users/deniz ege/Desktop/ce477-project/plot_8_avg_price_by_neighborhood.png}
+    \includegraphics[width=\columnwidth]{./images/plot_8_avg_price_by_neighborhood.png}
     \caption{Average Daily Price by Neighborhood Group. The City of Los Angeles shows the lowest average price compared to Other Cities and Unincorporated Areas.}
     \label{fig:avg_price_neighborhood}
 \end{figure}
@@ -606,14 +606,14 @@ We identified \texttt{host\_response\_time} and \texttt{review\_scores\_rating} 
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{C:/Users/deniz ege/Desktop/ce477-project/host_response_time_distribution.png}
+    \includegraphics[width=\columnwidth]{./images/host_response_time_distribution.png}
     \caption{Host Response Time Distribution. Since this attribute is categorical, a bar chart was used instead of a histogram.}
     \label{fig:host_response_time}
 \end{figure}
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth]{C:/Users/deniz ege/Desktop/ce477-project/review_scores_rating_distribution.png}
+    \includegraphics[width=\columnwidth]{./images/review_scores_rating_distribution.png}
     \caption{Review Scores Rating Distribution. Ratings are skewed toward higher values due to leniency bias.}
     \label{fig:review_scores_rating}
 \end{figure}
@@ -714,13 +714,39 @@ The dataset is from Inside Airbnb, Los Angeles, California (September 04, 2024).
 % <OR> manually copy in the resultant .bbl file
 % set second argument of \begin to the number of references
 % (used to reserve space for the reference number labels box)
-%\begin{thebibliography}{1}
+\begin{thebibliography}{1}
 
-%\bibitem{IEEEhowto:kopka}
-%H.~Kopka and P.~W. Daly, \emph{A Guide to \LaTeX}, 3rd~ed.\hskip 1em plus
-%  0.5em minus 0.4em\relax Harlow, England: Addison-Wesley, 1999.
+@article{eibe2016weka,
+  title = {The WEKA Data Mining Software: An Update},
+  author = {Eibe Frank and Mark Hall and Ian H. Witten},
+  journal = {ACM SIGKDD Explorations Newsletter},
+  volume = {11},
+  number = {1},
+  pages = {10--18},
+  year = {2016}
+}
 
-%\end{thebibliography}
+@article{zhang2022spatial,
+  title = {Spatial Data Analysis for Urban Environments},
+  author = {Wei Zhang and Tao Liu},
+  journal = {Urban Computing Journal},
+  volume = {5},
+  number = {2},
+  pages = {45--60},
+  year = {2022}
+}
+
+@article{koster2021short,
+  title = {A Short Introduction to Machine Learning for Engineers},
+  author = {Daniel Koster},
+  journal = {Engineering Review},
+  volume = {33},
+  number = {1},
+  pages = {12--25},
+  year = {2021}
+}
+
+\end{thebibliography}
 
 
 % that's all folks

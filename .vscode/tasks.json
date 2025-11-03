@@ -6,7 +6,7 @@
       "type": "shell",
       "command": "pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex",
       "options": {
-        "cwd": "${workspaceFolder}",
+        "cwd": "${workspaceFolder}/report",
         "shell": {
           "executable": "cmd.exe",
           "args": ["/d", "/c"]
