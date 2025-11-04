@@ -312,7 +312,6 @@
 
 \usepackage{url}
 \usepackage{booktabs}
-
 \usepackage{graphicx}
 \begin{document}
 %
@@ -477,7 +476,7 @@ This dataset has many listings from different neighborhoods in Los Angeles. It c
 \end{itemize}
 \section{Data Set Description}
 
-\subsection{D. Dataset Overview}
+\subsection{Dataset Overview}
 The dataset used in this project was obtained from Kaggle. It represents a real-world, unprocessed dataset containing both categorical and numerical attributes related to property listings. 
 The raw data was downloaded using a custom Python script (\texttt{dataset-downloader.py}) and has not been pre-cleaned before analysis. 
 Therefore, several irregularities such as missing values, inconsistent entries, and outliers were present.
@@ -502,7 +501,7 @@ Statistical summaries were generated to reveal the range and variance of each nu
 % \caption{Overview of dataset attributes and types.}
 % \end{figure}
 
-\subsection{E. Exploratory Data Analysis (EDA)}
+\subsection{Exploratory Data Analysis (EDA)}
 To explore the dataset’s characteristics and identify possible patterns, several visualizations were created:
 \begin{itemize}
     \item \textbf{Bar Charts} (\texttt{barchart.py}) – Used to analyze categorical feature frequencies such as neighborhood distribution or property type counts.
@@ -553,12 +552,6 @@ df = pd.read_csv('datasets/listings.csv')
 df.head()
 \end{verbatim}
 
-During import, a mixed type warning was issued for one of the columns:
-\begin{verbatim}
-DtypeWarning: Columns (4) have mixed types.
-Specify dtype option on import or set low_memory=False.
-\end{verbatim}
-
 \noindent
 The first five rows of the dataset include typical attributes such as:
 \texttt{id}, \texttt{name}, \texttt{host\_id}, \texttt{host\_name}, \texttt{host\_since}, \texttt{host\_response\_time}, \texttt{host\_response\_rate}, and more.
@@ -572,8 +565,8 @@ The dataset contains 45,533 samples and 25 attributes.
 
 \subsection{Missing Values}
 \begin{verbatim}
-missings = df.isnull().sum().sort_values(ascending=False)
-missings
+missings = df.isnull().sum()
+    .sort_values(ascending=False)
 \end{verbatim}
 
 The most missing values are found in columns such as \texttt{license}, \texttt{review\_scores\_rating}, and \texttt{host\_response\_rate}.  
@@ -641,7 +634,7 @@ The most frequent values (modes) for selected categorical attributes are as foll
 
 
 
-\subsection{F. Data Description Summary}
+\subsection{Data Description Summary}
 The dataset represents a diverse collection of property listings from different neighborhoods, price levels, and host profiles. 
 Due to its raw nature, missing data and inconsistent formatting were observed, particularly in text-based fields and price columns. 
 Despite these challenges, the dataset provided a rich source for applying preprocessing and clustering techniques aimed at understanding structural patterns in the data.
@@ -718,20 +711,22 @@ In this step, continuous numerical attributes were transformed into discrete cat
 \centering
 \caption{Discretization bins used for numerical attributes.}
 \label{tab:bins}
-\begin{tabular}{|l|l|}
-\hline
-\textbf{Attribute} & \textbf{Bins (labels)} \\ \hline
-\texttt{price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
-\texttt{accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
-\texttt{bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
-\texttt{beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
-\texttt{bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
-\texttt{minimum\_nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
-\texttt{availability\_365} & 0--30, 31--180, 181--365 \\ \hline
-\texttt{number\_of\_reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
-\texttt{review\_scores\_rating} & <2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
-\texttt{host\_response\_rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
-\end{tabular}
+\resizebox{\columnwidth}{!}{%
+    \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Attribute} & \textbf{Bins (labels)} \\ \hline
+    \texttt{price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
+    \texttt{accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
+    \texttt{bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+    \texttt{beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+    \texttt{bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
+    \texttt{minimum\_nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
+    \texttt{availability\_365} & 0--30, 31--180, 181--365 \\ \hline
+    \texttt{number\_of\_reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
+    \texttt{review\_scores\_rating} & \textless 2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
+    \texttt{host\_response\_rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
+    \end{tabular}
+}
 \end{table}
 
 \begin{figure}[!t]
@@ -748,7 +743,7 @@ The table above defines the bin intervals used for each attribute, while Figure~
 To ensure that numerical attributes are comparable and suitable for distance-based analyses, two common scaling techniques were applied: standardization and normalization.  
 Before scaling, all numeric columns were checked for missing values, and any missing entries were filled with the median of the corresponding attribute.
 
-\paragraph{Standardization (Z-Score).}
+\paragraph{Standardization (Z-Score)}
 Each numeric feature was standardized using the formula:
 \[
 z = \frac{x - \mu}{\sigma}
@@ -763,7 +758,7 @@ This transformation centers the data around zero and scales it to unit variance,
 \includegraphics[width=\columnwidth]{./images/standardized_table.png}
 \end{table}
 
-\paragraph{Normalization (Min–Max).}
+\paragraph{Normalization (Min–Max)}
 In addition, a min–max normalization was performed to scale all attributes into a fixed range of 0–1 according to:
 \[
 x' = \frac{x - x_{min}}{x_{max} - x_{min}}
@@ -799,7 +794,7 @@ This process enables machine learning models to process categorical price data e
 
 To reduce dimensionality and visualize feature variance, Principal Component Analysis (PCA) was applied to the standardized numerical attributes. The selected features included host-related metrics, accommodation capacity, pricing, and review information. Prior to transformation, missing values were imputed with median values, and all features were standardized to ensure equal contribution.
 
-\paragraph{2D PCA Visualization.}
+\paragraph{2D PCA Visualization}
 A two-dimensional PCA projection was generated using the first two principal components. Each data point represents an individual listing, while the axes correspond to the two directions of maximum variance in the dataset.  
 
 \begin{figure}[!t]
@@ -811,7 +806,7 @@ A two-dimensional PCA projection was generated using the first two principal com
 
 As shown in Figure~\ref{fig:pca_2d}, most data points are clustered near the origin, indicating that a large portion of the listings share similar feature patterns, with only a few outliers contributing to higher variance.
 
-\paragraph{3D PCA Visualization.}
+\paragraph{3D PCA Visualization}
 A three-dimensional PCA projection was also produced to better capture the variance structure among the listings.  
 
 \begin{figure}[!t]
@@ -829,7 +824,7 @@ Overall, PCA successfully compresses the multidimensional dataset into a smaller
 
 To enrich the dataset and improve model robustness, we applied a three–stage augmentation pipeline: (i) feature engineering, (ii) similarity–based synthetic sampling, and (iii) controlled noise injection.
 
-\paragraph{Feature engineering.}
+\paragraph{Feature engineering}
 We derived interpretable ratios from existing variables to capture capacity and demand effects:
 \textit{price\_per\_person} = price / accommodates,
 \textit{price\_per\_bedroom} = price / bedrooms,
@@ -837,35 +832,37 @@ We derived interpretable ratios from existing variables to capture capacity and 
 and \textit{review\_frequency} = (number\_of\_reviews $\times$ 12) / availability\_365.
 All numeric attributes were median–imputed prior to downstream steps.
 
-\paragraph{Similarity–based synthesis.}
+\paragraph{Similarity–based synthesis}
 For each synthetic listing (10\% of the dataset), a base record was sampled and its three most similar neighbors were identified using standardized Euclidean distance over selected numeric attributes. New numeric values were generated as a Dirichlet–weighted average of the neighbors plus small noise; geographic coordinates were perturbed with a very small offset to preserve locality. Integer-like attributes were rounded and clipped to feasible ranges.
 
-\paragraph{Controlled noise injection.}
+\paragraph{Controlled noise injection}
 Proportional Gaussian noise ($\pm$5\%) was added to continuous variables of both the original and synthetic records, followed by clipping to realistic bounds (e.g., ratings in [0,5], response rate in [0,100], availability in [0,365]). The final augmented dataset consists of the noisy original records and the noisy synthetic records, with provenance flags (\texttt{source}, \texttt{is\_synthetic}) preserved for auditing.
 
-\paragraph{Rationale and safeguards.}
+\paragraph{Rationale and safeguards}
 This strategy increases variability while maintaining the original data manifold. Median imputation and standardization avoid bias from missingness and scale differences; rounding/clipping enforce semantic validity; locality–preserving coordinate noise limits geographic drift. In model training, scaling and imputation should be fitted on the training split only to prevent information leakage.
 
+\paragraph{Prospective spatial approach}
+In future stages of the project, particularly during regression analysis, an additional spatial transformation may be considered. Specifically, by defining the geographic center of Los Angeles as the origin (0,0) and computing relative distances of listings using the Pythagorean theorem, spatial relationships could be expressed in a more interpretable form. This transformation could improve the clarity of correlations involving geographic location and enhance model performance in predicting housing values.
 
-\section{Classification / Regression}
-Describe the classification / regression algorithms that you have applied to your data set.
-Present and discuss your results
-
-\section{Association Mining}
-Describe the association mining algorithms that you have applied to your data set
-Present and discuss your results
-
-\section{Clustering}
-Describe the clustering algorithms that you have applied to your data set
-Present and discuss your results
-
-\section{Ensemble Learning}
-Describe the ensemble learning algorithms that you have applied to your data set
-Present and discuss your results
-
-
-\section{Conclusion}
-Conclude your report by summarising your findings
+%\section{Classification / Regression}
+%Describe the classification / regression algorithms that you have applied to your data set.
+%Present and discuss your results
+%
+%\section{Association Mining}
+%Describe the association mining algorithms that you have applied to your data set
+%Present and discuss your results
+%
+%\section{Clustering}
+%Describe the clustering algorithms that you have applied to your data set
+%Present and discuss your results
+%
+%\section{Ensemble Learning}
+%Describe the ensemble learning algorithms that you have applied to your data set
+%Present and discuss your results
+%
+%
+%\section{Conclusion}
+%Conclude your report by summarising your findings
 
 
 \subsection{Source}
