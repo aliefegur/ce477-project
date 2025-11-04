@@ -9,7 +9,10 @@
         "cwd": "${workspaceFolder}/report",
         "shell": {
           "executable": "cmd.exe",
-          "args": ["/d", "/c"]
+          "args": [
+            "/d",
+            "/c"
+          ]
         }
       },
       "problemMatcher": []

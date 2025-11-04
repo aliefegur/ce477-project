@@ -311,6 +311,7 @@
 \hyphenation{op-tical net-works semi-conduc-tor}
 
 \usepackage{url}
+\usepackage{booktabs}
 
 \usepackage{graphicx}
 \begin{document}
@@ -654,6 +655,12 @@ Since the dataset was raw and unstructured, a comprehensive preprocessing pipeli
 The following steps summarize the applied data cleaning and transformation procedures:
 
 \begin{itemize}
+    \item \textbf{Correlation Matrix:} A correlation matrix was computed to examine linear relationships among numerical variables. Highly correlated features were identified to detect potential multicollinearity and guide feature reduction decisions.
+    \item \textbf{Attribute Selection:} Feature relevance was assessed using statistical and domain-based criteria to retain attributes that contribute most to predictive or explanatory power, while eliminating redundant or noisy variables.
+    \item \textbf{Discretization:} Continuous numerical variables were converted into ordinal categorical bins (e.g., rating intervals or price ranges) to facilitate interpretability and enable certain algorithms that require discrete input features.
+    \item \textbf{Normalization and Standardization:} Numerical attributes were rescaled to ensure comparability across different ranges. Min–Max normalization was applied where relative scale mattered, and Z-score standardization was employed for distance-based models.
+    \item \textbf{One-Hot Encoding:} Categorical variables were transformed into binary indicator columns to represent each category explicitly, allowing algorithms to process nominal features without imposing ordinal assumptions.
+    \item \textbf{Principal Component Analysis (PCA):} Dimensionality reduction was performed using PCA to capture the maximum variance with fewer components, reduce noise, and improve computational efficiency while retaining essential data structure.
     \item \textbf{Missing Value Handling:} Missing entries were detected and imputed using statistical replacements (mean, median) or removed if excessive.
     \item \textbf{Data Type Conversion:} Numeric fields such as price were converted from string-based representations to numerical types for quantitative analysis.
     \item \textbf{Categorical Encoding:} Nominal variables were transformed using one-hot encoding to prepare for correlation and clustering analysis.
@@ -663,9 +670,182 @@ The following steps summarize the applied data cleaning and transformation proce
 
 After preprocessing, the cleaned dataset was used for visualization, unsupervised learning, and descriptive statistical analysis in subsequent sections.
 
+\subsection{Correlation Matrix}
 
-\section{Preprocessing}
-Describe the preprocessing steps that you have applied to your data set.
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/correlation_matrix.png}
+    \caption{Correlation Matrix. The color gradient indicates the strength and direction of linear relationships among numerical attributes.}
+    \label{fig:correlation_matrix}
+\end{figure}
+
+The correlation matrix illustrates the pairwise linear relationships between all numerical variables in the dataset. Each cell represents a Pearson correlation coefficient, ranging from $-1$ (perfect negative) to $+1$ (perfect positive). Red hues denote positive correlations, while blue hues represent negative ones.  
+
+As seen in Figure~\ref{fig:correlation_matrix}, attributes such as \texttt{bedrooms}, \texttt{beds}, and \texttt{bathrooms} exhibit strong positive correlations, suggesting that listings with more rooms tend to accommodate more guests. In contrast, variables like \texttt{price} and \texttt{review\_scores\_rating} show weaker relationships with other attributes, implying they are influenced by additional factors beyond numerical characteristics.  
+
+This analysis provides a foundation for detecting redundant features and understanding interdependencies among variables, which is essential for feature selection and model preparation.
+
+\subsection{Attribute Selection}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/correlation_matrix_selected.png}
+    \caption{Correlation matrix with selected attributes after removing identifiers and non-informative fields.}
+    \label{fig:corr_selected}
+\end{figure}
+
+In this step, attributes that do not contribute meaningful information to the analysis were excluded. Fields such as \texttt{id}, \texttt{name}, \texttt{host\_id}, \texttt{host\_since}, and \texttt{license} were removed because they act as identifiers or administrative data rather than analytical variables.  
+
+The selected features were limited to numerical and relevant attributes: \texttt{price}, \texttt{latitude}, \texttt{longitude}, \texttt{accommodates}, \texttt{bathrooms}, \texttt{bedrooms}, \texttt{beds}, \texttt{minimum\_nights}, \texttt{availability\_365}, \texttt{number\_of\_reviews}, \texttt{review\_scores\_rating}, and \texttt{host\_response\_rate}. These attributes reflect spatial, structural, and performance-related aspects of the listings.  
+
+As shown in Figure~\ref{fig:corr_selected}, the strongest correlations occur between the following attribute pairs:
+\begin{enumerate}
+    \item \texttt{accommodates} – \texttt{bedrooms}
+    \item \texttt{accommodates} – \texttt{beds}
+    \item \texttt{bedrooms} – \texttt{beds}
+    \item \texttt{bathrooms} – \texttt{bedrooms}
+    \item \texttt{accommodates} – \texttt{bathrooms}
+    \item \texttt{bathrooms} – \texttt{beds}
+\end{enumerate}
+
+These strong relationships highlight multicollinearity among capacity-related features. Such insights are essential for subsequent dimensionality reduction and feature engineering processes, ensuring that redundant variables are properly handled in later modeling steps.
+
+\subsection{Discretization}
+
+In this step, continuous numerical attributes were transformed into discrete categorical intervals (bins) to improve interpretability and facilitate later analyses such as clustering or rule-based modeling. Before discretization, all selected attributes were converted to numeric types, missing values were imputed using median-based strategies, and the \texttt{host\_response\_rate} column was rescaled to a 0–100 range when necessary.
+
+\begin{table}[!t]
+\centering
+\caption{Discretization bins used for numerical attributes.}
+\label{tab:bins}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Attribute} & \textbf{Bins (labels)} \\ \hline
+\texttt{price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
+\texttt{accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
+\texttt{bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+\texttt{beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+\texttt{bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
+\texttt{minimum\_nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
+\texttt{availability\_365} & 0--30, 31--180, 181--365 \\ \hline
+\texttt{number\_of\_reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
+\texttt{review\_scores\_rating} & <2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
+\texttt{host\_response\_rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/discretization.png}
+    \caption{Sample of discretized attribute values after binning.}
+    \label{fig:discretized_sample}
+\end{figure}
+
+The table above defines the bin intervals used for each attribute, while Figure~\ref{fig:discretized_sample} presents a sample output showing the resulting binned categories. This discretization provides clearer interpretability, simplifies further data analysis, and helps balance numeric distributions across categories.
+
+\subsection{Normalization and Standardization}
+
+To ensure that numerical attributes are comparable and suitable for distance-based analyses, two common scaling techniques were applied: standardization and normalization.  
+Before scaling, all numeric columns were checked for missing values, and any missing entries were filled with the median of the corresponding attribute.
+
+\paragraph{Standardization (Z-Score).}
+Each numeric feature was standardized using the formula:
+\[
+z = \frac{x - \mu}{\sigma}
+\]
+where $\mu$ and $\sigma$ denote the mean and standard deviation, respectively.  
+This transformation centers the data around zero and scales it to unit variance, which is particularly useful for algorithms sensitive to variable magnitude differences.
+
+\begin{table}[!t]
+\centering
+\caption{Example of standardized (Z-scored) feature values.}
+\label{tab:std}
+\includegraphics[width=\columnwidth]{./images/standardized_table.png}
+\end{table}
+
+\paragraph{Normalization (Min–Max).}
+In addition, a min–max normalization was performed to scale all attributes into a fixed range of 0–1 according to:
+\[
+x' = \frac{x - x_{min}}{x_{max} - x_{min}}
+\]
+This method preserves the relationships between values while compressing different scales into a uniform interval.
+
+\begin{table}[!t]
+\centering
+\caption{Example of normalized feature values in the [0,1] range.}
+\label{tab:norm}
+\includegraphics[width=\columnwidth]{./images/normalized_table.png}
+\end{table}
+
+These transformations ensure that variables with different units or ranges contribute equally to subsequent analyses such as clustering or principal component analysis (PCA).
+
+\subsection{One-Hot Encoding}
+
+After discretization, categorical representations were created for the selected numerical attributes. In particular, the variable \texttt{price\_bin} was chosen as a representative feature to encode price ranges into binary indicator columns using the one-hot encoding method.  
+
+Each possible price interval (e.g., 0–50, 51–100, 101–200, etc.) was transformed into a separate column taking a value of 1 (True) when a listing belonged to that range and 0 (False) otherwise. This transformation allows categorical data to be represented numerically without imposing any ordinal relationship between categories.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/one_hot_encoding.png}
+    \caption{One-hot encoded representation of the \texttt{price\_bin} attribute.}
+    \label{fig:one_hot}
+\end{figure}
+
+As shown in Figure~\ref{fig:one_hot}, this encoding expands the single \texttt{price\_bin} column into multiple binary features such as \texttt{price\_0\_50}, \texttt{price\_51\_100}, and \texttt{price\_201\_500}.  
+This process enables machine learning models to process categorical price data effectively while preserving the interpretability of price ranges.
+
+\subsection{Principal Component Analysis (PCA)}
+
+To reduce dimensionality and visualize feature variance, Principal Component Analysis (PCA) was applied to the standardized numerical attributes. The selected features included host-related metrics, accommodation capacity, pricing, and review information. Prior to transformation, missing values were imputed with median values, and all features were standardized to ensure equal contribution.
+
+\paragraph{2D PCA Visualization.}
+A two-dimensional PCA projection was generated using the first two principal components. Each data point represents an individual listing, while the axes correspond to the two directions of maximum variance in the dataset.  
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/pca_2d.png}
+    \caption{2D PCA of listings based on standardized numeric attributes.}
+    \label{fig:pca_2d}
+\end{figure}
+
+As shown in Figure~\ref{fig:pca_2d}, most data points are clustered near the origin, indicating that a large portion of the listings share similar feature patterns, with only a few outliers contributing to higher variance.
+
+\paragraph{3D PCA Visualization.}
+A three-dimensional PCA projection was also produced to better capture the variance structure among the listings.  
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/pca_3d.png}
+    \caption{3D PCA of listings showing distribution along the first three principal components.}
+    \label{fig:pca_3d}
+\end{figure}
+
+The 3D PCA visualization in Figure~\ref{fig:pca_3d} further highlights the compact cluster of typical listings and a small number of dispersed points representing distinct property profiles or extreme feature values.
+
+Overall, PCA successfully compresses the multidimensional dataset into a smaller number of uncorrelated components, providing an interpretable low-dimensional representation suitable for exploratory visualization and clustering.
+
+\subsection{Data Augmentation}
+
+To enrich the dataset and improve model robustness, we applied a three–stage augmentation pipeline: (i) feature engineering, (ii) similarity–based synthetic sampling, and (iii) controlled noise injection.
+
+\paragraph{Feature engineering.}
+We derived interpretable ratios from existing variables to capture capacity and demand effects:
+\textit{price\_per\_person} = price / accommodates,
+\textit{price\_per\_bedroom} = price / bedrooms,
+\textit{occupancy\_ratio} = beds / bedrooms,
+and \textit{review\_frequency} = (number\_of\_reviews $\times$ 12) / availability\_365.
+All numeric attributes were median–imputed prior to downstream steps.
+
+\paragraph{Similarity–based synthesis.}
+For each synthetic listing (10\% of the dataset), a base record was sampled and its three most similar neighbors were identified using standardized Euclidean distance over selected numeric attributes. New numeric values were generated as a Dirichlet–weighted average of the neighbors plus small noise; geographic coordinates were perturbed with a very small offset to preserve locality. Integer-like attributes were rounded and clipped to feasible ranges.
+
+\paragraph{Controlled noise injection.}
+Proportional Gaussian noise ($\pm$5\%) was added to continuous variables of both the original and synthetic records, followed by clipping to realistic bounds (e.g., ratings in [0,5], response rate in [0,100], availability in [0,365]). The final augmented dataset consists of the noisy original records and the noisy synthetic records, with provenance flags (\texttt{source}, \texttt{is\_synthetic}) preserved for auditing.
+
+\paragraph{Rationale and safeguards.}
+This strategy increases variability while maintaining the original data manifold. Median imputation and standardization avoid bias from missingness and scale differences; rounding/clipping enforce semantic validity; locality–preserving coordinate noise limits geographic drift. In model training, scaling and imputation should be fitted on the training split only to prevent information leakage.
+
 
 \section{Classification / Regression}
 Describe the classification / regression algorithms that you have applied to your data set.
@@ -714,40 +894,16 @@ The dataset is from Inside Airbnb, Los Angeles, California (September 04, 2024).
 % <OR> manually copy in the resultant .bbl file
 % set second argument of \begin to the number of references
 % (used to reserve space for the reference number labels box)
-\begin{thebibliography}{1}
+%\begin{thebibliography}{1}
 
-@article{eibe2016weka,
-  title = {The WEKA Data Mining Software: An Update},
-  author = {Eibe Frank and Mark Hall and Ian H. Witten},
-  journal = {ACM SIGKDD Explorations Newsletter},
-  volume = {11},
-  number = {1},
-  pages = {10--18},
-  year = {2016}
-}
+%\bibitem{IEEEhowto:kopka}
+%H.~Kopka and P.~W. Daly, \emph{A Guide to \LaTeX}, 3rd~ed.\hskip 1em plus
+%  0.5em minus 0.4em\relax Harlow, England: Addison-Wesley, 1999.
 
-@article{zhang2022spatial,
-  title = {Spatial Data Analysis for Urban Environments},
-  author = {Wei Zhang and Tao Liu},
-  journal = {Urban Computing Journal},
-  volume = {5},
-  number = {2},
-  pages = {45--60},
-  year = {2022}
-}
-
-@article{koster2021short,
-  title = {A Short Introduction to Machine Learning for Engineers},
-  author = {Daniel Koster},
-  journal = {Engineering Review},
-  volume = {33},
-  number = {1},
-  pages = {12--25},
-  year = {2021}
-}
-
-\end{thebibliography}
+%\end{thebibliography}
 
 
 % that's all folks
 \end{document}
+
+
