@@ -474,7 +474,6 @@ This dataset has many listings from different neighborhoods in Los Angeles. It c
     \item Which neighborhoods have higher prices or more bookings.
     \item What factors affect prices, like location, property type, season, and amenities.
 \end{itemize}
-\section{Data Set Description}
 
 \subsection{Dataset Overview}
 The dataset used in this project was obtained from Kaggle. It represents a real-world, unprocessed dataset containing both categorical and numerical attributes related to property listings. 
@@ -494,13 +493,6 @@ The dataset includes the following general components:
 A preliminary inspection was conducted to understand the structure and detect potential data quality issues before performing any transformation or visualization. 
 Statistical summaries were generated to reveal the range and variance of each numerical feature.
 
-% Görseller burada kullanıcı tarafından eklenecek
-% \begin{figure}[h]
-% \centering
-% \includegraphics[width=\columnwidth]{dataset_info.png}
-% \caption{Overview of dataset attributes and types.}
-% \end{figure}
-
 \subsection{Exploratory Data Analysis (EDA)}
 To explore the dataset’s characteristics and identify possible patterns, several visualizations were created:
 \begin{itemize}
@@ -509,8 +501,6 @@ To explore the dataset’s characteristics and identify possible patterns, sever
     \item \textbf{Box Plots} (\texttt{boxplots.ipynb}) – Illustrate the spread of numerical attributes and help detect outliers.
     \item \textbf{Scatter Plots} (\texttt{scatterplot.py}) – Used to investigate pairwise correlations between continuous attributes such as price, bedrooms, and number of reviews.
 \end{itemize}
-% === Görseller (graphicx yüklü olmalı) ===
-% \usepackage{graphicx}  % preamble'da olmalı
 
 \begin{figure}[h]
     \centering
@@ -539,9 +529,7 @@ To explore the dataset’s characteristics and identify possible patterns, sever
     \caption{Average Daily Price by Neighborhood Group. The City of Los Angeles shows the lowest average price compared to Other Cities and Unincorporated Areas.}
     \label{fig:avg_price_neighborhood}
 \end{figure}
-% --- Additional Figures ---
 
-\section{Dataset Description}
 \subsection{Dataset Dimensions \& Attributes}
 
 The dataset was downloaded from Kaggle and contains raw Airbnb listing data. It has not been pre-cleaned and does not include a target variable.  
@@ -627,12 +615,48 @@ The most frequent values (modes) for selected categorical attributes are as foll
     \item \textbf{License:} Exempt  
 \end{itemize}
 
+\subsection{Scatterplot Analysis}
 
-% ===============================
-% VISUALIZATION FIGURES (Data Set Description altına eklenecek)
-% ===============================
+To explore the relationships among key numerical variables, several scatterplots were generated using Python’s \texttt{seaborn} and \texttt{matplotlib} libraries. The preprocessing ensured numeric conversion of relevant columns such as \texttt{price}, \texttt{review\_scores\_rating}, and \texttt{accommodates}, followed by outlier handling and ratio computation (\texttt{daily\_price = price / minimum\_nights}).
 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.48\textwidth]{./images/plot_1_geo_distribution.png}
+    \caption{Geographical distribution of listings across Los Angeles neighborhoods.}
+    \label{fig:geo}
+\end{figure}
 
+\textbf{Interpretation:} Figure~\ref{fig:geo} illustrates that most Airbnb listings are concentrated within the central and western parts of Los Angeles, especially near downtown and coastal areas such as Santa Monica. Peripheral regions show much sparser density, aligning with urban population distribution.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.48\textwidth]{./images/plot_2_daily_price_vs_accommodates_scatter.png}
+    \caption{Daily price versus number of people accommodated.}
+    \label{fig:accommodates}
+\end{figure}
+
+\textbf{Interpretation:} As seen in Figure~\ref{fig:accommodates}, listings that accommodate more people tend to have higher prices on average. However, variability is high—indicating that room type, amenities, and location also significantly affect pricing.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.48\textwidth]{./images/plot_3_daily_price_vs_review_score.png}
+    \caption{Daily price versus review score rating.}
+    \label{fig:review_price}
+\end{figure}
+
+\textbf{Interpretation:} Figure~\ref{fig:review_price} shows that most high-priced listings cluster around higher review ratings (above 4.5). This suggests that well-rated hosts often maintain premium pricing, potentially due to service quality or prime location.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.48\textwidth]{./images/plot_4_review_score_vs_count.png}
+    \caption{Review score rating versus number of reviews.}
+    \label{fig:review_count}
+\end{figure}
+
+\textbf{Interpretation:} Figure~\ref{fig:review_count} highlights that most listings receive ratings between 4.0 and 5.0, regardless of review count. Only a few listings have very low ratings or extremely high numbers of reviews, indicating a generally positive customer experience distribution.
+
+\smallskip
+Overall, these visualizations support the notion that while accommodation capacity and location influence pricing, customer satisfaction (ratings) correlates more with price stability than magnitude.
 
 \subsection{Data Description Summary}
 The dataset represents a diverse collection of property listings from different neighborhoods, price levels, and host profiles. 
