@@ -313,6 +313,8 @@
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{amsmath}
+
 \begin{document}
 %
 % paper title
@@ -416,53 +418,51 @@ In recent years, short-term rentals have become a significant part of the housin
 The primary goal of this project is to understand these changes and identify the factors that influence rental rates. By analyzing the Los Angeles Airbnb dataset, we aim to discover patterns in how location and price are related. Our goal is to provide clear and useful information that can help travelers, homeowners, and investors better understand the rental market.
 
 
-An example reference \cite{eibe2016weka}.
-
 \section{Background and Related Work}
 The literature underlying this proposal focuses on research on the sharing economy and spatial analysis methods used to examine housing and rental markets. This section explores the key themes underlying our project.
 \subsection{The Rise of the Sharing Economy and Peer-to-Peer Accommodation}
 In recent years, the sharing economy has grown rapidly, becoming an important part of modern urban life. It offers people easy ways to share goods and services through digital platforms. The most well-known example in the tourism and hospitality sector is Airbnb, which allows hosts to rent their homes or rooms for short term stays.
 \subsection{Spatial Analysis Methods and Housing Market Impact}
-Because location plays a key role in Airbnb's growth, researchers have become increasingly interested in spatial analysis. These studies typically use Exploratory Spatial Data Analysis (ESDA) techniques to examine spatial patterns. ESDA includes tools such as Global Moran I to measure spatial autocorrelation and Anselin Local Moran I (LISA) to identify local clusters and outliers.
+Because location plays a key role in Airbnb's growth, researchers have become increasingly interested in spatial analysis. These studies\cite{zhang2022spatial} \cite{koster2021short} typically use Exploratory Spatial Data Analysis (ESDA) techniques to examine spatial patterns. ESDA includes tools such as Global Moran I to measure spatial autocorrelation and Anselin Local Moran I (LISA) to identify local clusters and outliers.
 
-A study by Zhang and Fu (2022)\cite{zhang2022spatial} analyzed Airbnb listings in Los Angeles and found that they exhibited positive clustering, exhibiting a distinct center-periphery pattern. High-high (HH) clusters were located in central areas, while low-low (LL) clusters were located in outlying areas. The study identified factors such as population, income, rent, housing units, distance to Hollywood, and points of interest (POI) as key variables influencing these patterns.
+A study by Zhang and Fu\cite{zhang2022spatial} analyzed Airbnb listings in Los Angeles and found that they exhibited positive clustering, exhibiting a distinct center-periphery pattern. High-high (HH) clusters were located in central areas, while low-low (LL) clusters were located in outlying areas. The study identified factors such as population, income, rent, housing units, distance to Hollywood, and points of interest (POI) as key variables influencing these patterns.
 
 Koster et al. (2021)\cite{koster2021short} found that Home Sharing Ordinances (HSOs) in Los Angeles County reduced short-term rental listings by approximately 50\% and housing prices and rents by approximately 2\%. This effect can be explained by the reduced profitability of using homes for short term rentals rather than long term residences. Airbnb activity in popular tourist areas within 2.5 km of Hollywood has been estimated to increase property values by up to 15\%.
 Airbnb's rapid growth has provided several benefits, such as providing hosts with additional income and supporting local tourism. However, this expansion has also created challenges, such as housing affordability, taxation, and neighborhood issues such as noise and waste. For example, a study conducted in Barcelona showed that Airbnb activity increased average rents by 1.9\% and housing prices by 3.7\%. Because of these impacts, city planners and local governments are now focusing more on monitoring and regulating short term rentals.
 
 
 \section{Data Set Description}
-This study uses a dataset about Airbnb properties in Los Angeles, California. The dataset is useful for understanding short-term rental trends, traveler behavior, and how prices change in different areas of the city.
+This study uses a dataset about Airbnb properties in Los Angeles, California\cite{airbnb_la_dataset}. The dataset is useful for understanding short-term rental trends, traveler behavior, and how prices change in different areas of the city.
 
 \subsection{Dataset Purpose}
 Airbnb has a big effect on the housing market. This dataset helps researchers, analysts, and real estate professionals study how short-term rentals affect the local economy and housing. It can show popular locations, seasonal trends, and which types of properties and amenities are most used.
 
 \subsection{Dataset Content}
-The dataset has the following information in around 45.000 samples:
+The dataset has the following information in around 45.533 samples and 25 attributes:
 
 \begin{itemize}
-    \item \textbf{id:} Unique number for each property.
-    \item \textbf{name:} The name of the property.
-    \item \textbf{host\_id:} Unique number for the host.
-    \item \textbf{host\_name:} Name of the host.
-    \item \textbf{host\_since:} When the host joined Airbnb.
-    \item \textbf{host\_response\_time:} How fast the host replies.
-    \item \textbf{host\_response\_rate:} Percentage of messages the host answers.
-    \item \textbf{host\_is\_superhost:} Shows if the host is a Superhost (Yes/No).
-    \item \textbf{neighbourhood\_cleansed:} Name of the neighborhood.
-    \item \textbf{neighbourhood\_group\_cleansed:} Standard district name.
-    \item \textbf{latitude, longitude:} Location coordinates.
-    \item \textbf{property\_type:} Type of property.
-    \item \textbf{room\_type:} Type of room (Whole home, Private room, Shared room).
-    \item \textbf{accommodates:} Maximum number of guests.
-    \item \textbf{bathrooms, bedrooms, beds:} Number of bathrooms, bedrooms, and beds.
-    \item \textbf{price:} Price per stay.
-    \item \textbf{minimum\_nights:} Minimum nights to book.
-    \item \textbf{availability\_365:} Number of days the property is available.
-    \item \textbf{number\_of\_reviews:} Total reviews.
-    \item \textbf{review\_scores\_rating:} Average rating (up to 5).
-    \item \textbf{license:} License info, if any.
-    \item \textbf{instant\_bookable:} If guests can book instantly (Yes/No).
+    \item \textbf{Id:} Unique number for each property.
+    \item \textbf{Name:} The name of the property.
+    \item \textbf{Host Id:} Unique number for the host.
+    \item \textbf{Host Name:} Name of the host.
+    \item \textbf{Host Since:} When the host joined Airbnb.
+    \item \textbf{Host Response Time:} How fast the host replies.
+    \item \textbf{Host:} Percentage of messages the host answers.
+    \item \textbf{Host is Superhost:} Shows if the host is a Superhost (Yes/No).
+    \item \textbf{Neighbourhood Cleansed:} Name of the neighborhood.
+    \item \textbf{Neighbourhood Group Cleansed:} Standard district name.
+    \item \textbf{Latitude, Longitude:} Location coordinates.
+    \item \textbf{Property Type:} Type of property.
+    \item \textbf{Room Type:} Type of room (Whole home, Private room, Shared room).
+    \item \textbf{Accommodates:} Maximum number of guests.
+    \item \textbf{Bathrooms, Bedrooms, Beds:} Number of bathrooms, bedrooms, and beds.
+    \item \textbf{Price:} Price per stay.
+    \item \textbf{Minimum Nights:} Minimum nights to book.
+    \item \textbf{Availability 365:} Number of days the property is available.
+    \item \textbf{Number of Reviews:} Total reviews.
+    \item \textbf{Review Scores Rating:} Average rating (up to 5).
+    \item \textbf{License:} License info, if any.
+    \item \textbf{Instant Bookable:} If guests can book instantly (Yes/No).
 \end{itemize}
 
 \subsection{Dataset Insights}
@@ -477,7 +477,7 @@ This dataset has many listings from different neighborhoods in Los Angeles. It c
 
 \subsection{Dataset Overview}
 The dataset used in this project was obtained from Kaggle. It represents a real-world, unprocessed dataset containing both categorical and numerical attributes related to property listings. 
-The raw data was downloaded using a custom Python script (\texttt{dataset-downloader.py}) and has not been pre-cleaned before analysis. 
+The raw data has not been pre-cleaned before analysis. 
 Therefore, several irregularities such as missing values, inconsistent entries, and outliers were present.
 
 Unlike many supervised learning datasets, this one does not contain a dedicated target variable. 
@@ -496,10 +496,10 @@ Statistical summaries were generated to reveal the range and variance of each nu
 \subsection{Exploratory Data Analysis (EDA)}
 To explore the dataset’s characteristics and identify possible patterns, several visualizations were created:
 \begin{itemize}
-    \item \textbf{Bar Charts} (\texttt{barchart.py}) – Used to analyze categorical feature frequencies such as neighborhood distribution or property type counts.
-    \item \textbf{Line Plots} (\texttt{lineplot.py}) – Visualize how numerical variables (e.g., prices or review counts) vary across different categorical dimensions.
-    \item \textbf{Box Plots} (\texttt{boxplots.ipynb}) – Illustrate the spread of numerical attributes and help detect outliers.
-    \item \textbf{Scatter Plots} (\texttt{scatterplot.py}) – Used to investigate pairwise correlations between continuous attributes such as price, bedrooms, and number of reviews.
+    \item \textbf{Bar Charts} – Used to analyze categorical feature frequencies such as neighborhood distribution or property type counts.
+    \item \textbf{Line Plots} – Visualize how numerical variables (e.g., prices or review counts) vary across different categorical dimensions.
+    \item \textbf{Box Plots} – Illustrate the spread of numerical attributes and help detect outliers.
+    \item \textbf{Scatter Plots} – Used to investigate pairwise correlations between continuous attributes such as price, bedrooms, and number of reviews.
 \end{itemize}
 
 \begin{figure}[h]
@@ -534,30 +534,15 @@ To explore the dataset’s characteristics and identify possible patterns, sever
 
 The dataset was downloaded from Kaggle and contains raw Airbnb listing data. It has not been pre-cleaned and does not include a target variable.  
 
-\begin{verbatim}
-import pandas as pd
-df = pd.read_csv('datasets/listings.csv')
-df.head()
-\end{verbatim}
 
 \noindent
 The first five rows of the dataset include typical attributes such as:
-\texttt{id}, \texttt{name}, \texttt{host\_id}, \texttt{host\_name}, \texttt{host\_since}, \texttt{host\_response\_time}, \texttt{host\_response\_rate}, and more.
-
-\subsection{Dataset Shape}
-\begin{verbatim}
-df.shape
-(45533, 25)
-\end{verbatim}
-The dataset contains 45,533 samples and 25 attributes.
+\texttt{Id}, \texttt{Name}, \texttt{Host Id}, \texttt{Host Name}, \texttt{Host Since}, \texttt{Host Response Time}, \texttt{Host Response Rate}, and more.
 
 \subsection{Missing Values}
-\begin{verbatim}
-missings = df.isnull().sum()
-    .sort_values(ascending=False)
-\end{verbatim}
 
-The most missing values are found in columns such as \texttt{license}, \texttt{review\_scores\_rating}, and \texttt{host\_response\_rate}.  
+
+The most missing values are found in columns as shown in Table~\ref{tab:missing_values}.
 
 \begin{table}[h]
 \centering
@@ -565,26 +550,27 @@ The most missing values are found in columns such as \texttt{license}, \texttt{r
 \hline
 \textbf{Attribute} & \textbf{Missing Count} \\
 \hline
-license & 32730 \\
-review\_scores\_rating & 12146 \\
-host\_response\_rate & 10088 \\
-host\_response\_time & 10088 \\
-beds & 8334 \\
-bathrooms & 8239 \\
-price & 8237 \\
-bedrooms & 3039 \\
-host\_is\_superhost & 1252 \\
-host\_since & 2 \\
-host\_name & 2 \\
-name & 1 \\
+License & 32730 \\
+Review Scores Rating & 12146 \\
+Host Response Rate & 10088 \\
+Host Response Time & 10088 \\
+Beds & 8334 \\
+Bathrooms & 8239 \\
+Price & 8237 \\
+Bedrooms & 3039 \\
+Host is Superhost & 1252 \\
+Host Since & 2 \\
+Host Name & 2 \\
+Name & 1 \\
 \hline
-\end{tabular}
+\end{tabular} 
 \caption{Top missing values in the dataset.}
+\label{tab:missing_values} 
 \end{table}
 
 \subsection{Ordinal Attributes Visualization}
 
-We identified \texttt{host\_response\_time} and \texttt{review\_scores\_rating} as ordinal attributes.
+We identified \texttt{Host Response Time} and \texttt{Review Scores Rating} as ordinal attributes.
 
 \begin{figure}[!t]
     \centering
@@ -617,7 +603,7 @@ The most frequent values (modes) for selected categorical attributes are as foll
 
 \subsection{Scatterplot Analysis}
 
-To explore the relationships among key numerical variables, several scatterplots were generated using Python’s \texttt{seaborn} and \texttt{matplotlib} libraries. The preprocessing ensured numeric conversion of relevant columns such as \texttt{price}, \texttt{review\_scores\_rating}, and \texttt{accommodates}, followed by outlier handling and ratio computation (\texttt{daily\_price = price / minimum\_nights}).
+To explore the relationships among key numerical variables, several scatterplots were generated using Python’s \texttt{seaborn} and \texttt{matplotlib} libraries. The preprocessing ensured numeric conversion of relevant columns such as \texttt{price}, \texttt{Review Scores Rating}, and \texttt{Accommodates}, followed by outlier handling and ratio computation (\texttt{Daily Price = Price / Minimum Nights}).
 
 \begin{figure}[h]
     \centering
@@ -626,7 +612,7 @@ To explore the relationships among key numerical variables, several scatterplots
     \label{fig:geo}
 \end{figure}
 
-\textbf{Interpretation:} Figure~\ref{fig:geo} illustrates that most Airbnb listings are concentrated within the central and western parts of Los Angeles, especially near downtown and coastal areas such as Santa Monica. Peripheral regions show much sparser density, aligning with urban population distribution.
+Figure~\ref{fig:geo} illustrates that most Airbnb listings are concentrated within the central and western parts of Los Angeles, especially near downtown and coastal areas such as Santa Monica. Peripheral regions show much sparser density, aligning with urban population distribution.
 
 \begin{figure}[h]
     \centering
@@ -635,7 +621,7 @@ To explore the relationships among key numerical variables, several scatterplots
     \label{fig:accommodates}
 \end{figure}
 
-\textbf{Interpretation:} As seen in Figure~\ref{fig:accommodates}, listings that accommodate more people tend to have higher prices on average. However, variability is high—indicating that room type, amenities, and location also significantly affect pricing.
+As seen in Figure~\ref{fig:accommodates}, the highest daily prices (above 20,000) are primarily observed in listings accommodating a small number of people (1, 2, and 4) and the largest capacity (16). Conversely, prices for mid-range capacities (5 through 14 people) are predominantly concentrated below 7,500. This suggests that the pricing is not governed by a simple linear correlation with the number of people accommodated, but is heavily influenced by non-capacity factors such as luxury, specific room type, and location. Variability remains high across all categories, indicating that these external factors significantly determine the final price of a listing.
 
 \begin{figure}[h]
     \centering
@@ -644,7 +630,7 @@ To explore the relationships among key numerical variables, several scatterplots
     \label{fig:review_price}
 \end{figure}
 
-\textbf{Interpretation:} Figure~\ref{fig:review_price} shows that most high-priced listings cluster around higher review ratings (above 4.5). This suggests that well-rated hosts often maintain premium pricing, potentially due to service quality or prime location.
+Figure~\ref{fig:review_price} shows that most high-priced listings cluster around higher review ratings (above 4.5). This suggests that well-rated hosts often maintain premium pricing, potentially due to service quality or prime location.
 
 \begin{figure}[h]
     \centering
@@ -653,7 +639,7 @@ To explore the relationships among key numerical variables, several scatterplots
     \label{fig:review_count}
 \end{figure}
 
-\textbf{Interpretation:} Figure~\ref{fig:review_count} highlights that most listings receive ratings between 4.0 and 5.0, regardless of review count. Only a few listings have very low ratings or extremely high numbers of reviews, indicating a generally positive customer experience distribution.
+Figure~\ref{fig:review_count} highlights that most listings receive ratings between 4.0 and 5.0, regardless of review count. Only a few listings have very low ratings or extremely high numbers of reviews, indicating a generally positive customer experience distribution.
 
 \smallskip
 Overall, these visualizations support the notion that while accommodation capacity and location influence pricing, customer satisfaction (ratings) correlates more with price stability than magnitude.
@@ -668,7 +654,7 @@ Despite these challenges, the dataset provided a rich source for applying prepro
 % ===============================
 
 \section{Preprocessing}
-Since the dataset was raw and unstructured, a comprehensive preprocessing pipeline was implemented using Jupyter notebooks (\texttt{preprocessing.ipynb}, \texttt{preprocessing\_tasks.ipynb}). 
+Since the dataset was raw and unstructured, a comprehensive preprocessing pipeline was implemented using Jupyter notebooks. 
 The following steps summarize the applied data cleaning and transformation procedures:
 
 \begin{itemize}
@@ -698,7 +684,7 @@ After preprocessing, the cleaned dataset was used for visualization, unsupervise
 
 The correlation matrix illustrates the pairwise linear relationships between all numerical variables in the dataset. Each cell represents a Pearson correlation coefficient, ranging from $-1$ (perfect negative) to $+1$ (perfect positive). Red hues denote positive correlations, while blue hues represent negative ones.  
 
-As seen in Figure~\ref{fig:correlation_matrix}, attributes such as \texttt{bedrooms}, \texttt{beds}, and \texttt{bathrooms} exhibit strong positive correlations, suggesting that listings with more rooms tend to accommodate more guests. In contrast, variables like \texttt{price} and \texttt{review\_scores\_rating} show weaker relationships with other attributes, implying they are influenced by additional factors beyond numerical characteristics.  
+As seen in Figure~\ref{fig:correlation_matrix}, attributes such as \texttt{Bedrooms}, \texttt{Beds}, and \texttt{Bathrooms} exhibit strong positive correlations, suggesting that listings with more rooms tend to accommodate more guests. In contrast, variables like \texttt{Price} and \texttt{Review Scores Rating} show weaker relationships with other attributes, implying they are influenced by additional factors beyond numerical characteristics.  
 
 This analysis provides a foundation for detecting redundant features and understanding interdependencies among variables, which is essential for feature selection and model preparation.
 
@@ -711,25 +697,25 @@ This analysis provides a foundation for detecting redundant features and underst
     \label{fig:corr_selected}
 \end{figure}
 
-In this step, attributes that do not contribute meaningful information to the analysis were excluded. Fields such as \texttt{id}, \texttt{name}, \texttt{host\_id}, \texttt{host\_since}, and \texttt{license} were removed because they act as identifiers or administrative data rather than analytical variables.  
+In this step, attributes that do not contribute meaningful information to the analysis were excluded. Fields such as \texttt{Id}, \texttt{Name}, \texttt{Host Id}, \texttt{Host Since}, and \texttt{License} were removed because they act as identifiers or administrative data rather than analytical variables.  
 
-The selected features were limited to numerical and relevant attributes: \texttt{price}, \texttt{latitude}, \texttt{longitude}, \texttt{accommodates}, \texttt{bathrooms}, \texttt{bedrooms}, \texttt{beds}, \texttt{minimum\_nights}, \texttt{availability\_365}, \texttt{number\_of\_reviews}, \texttt{review\_scores\_rating}, and \texttt{host\_response\_rate}. These attributes reflect spatial, structural, and performance-related aspects of the listings.  
+The selected features were limited to numerical and relevant attributes: \texttt{Price}, \texttt{Latitude}, \texttt{Longitude}, \texttt{Accommodates}, \texttt{Bathrooms}, \texttt{Bedrooms}, \texttt{Beds}, \texttt{Minimum Nights}, \texttt{Availability 365}, \texttt{Number of Reviews}, \texttt{Review Scores Rating}, and \texttt{Host Response Rate}. These attributes reflect spatial, structural, and performance-related aspects of the listings.  
 
 As shown in Figure~\ref{fig:corr_selected}, the strongest correlations occur between the following attribute pairs:
 \begin{enumerate}
-    \item \texttt{accommodates} – \texttt{bedrooms}
-    \item \texttt{accommodates} – \texttt{beds}
-    \item \texttt{bedrooms} – \texttt{beds}
-    \item \texttt{bathrooms} – \texttt{bedrooms}
-    \item \texttt{accommodates} – \texttt{bathrooms}
-    \item \texttt{bathrooms} – \texttt{beds}
+    \item \texttt{Accommodates} – \texttt{Bedrooms}
+    \item \texttt{Accommodates} – \texttt{Beds}
+    \item \texttt{Bedrooms} – \texttt{Beds}
+    \item \texttt{Bathrooms} – \texttt{Bedrooms}
+    \item \texttt{Accommodates} – \texttt{Bathrooms}
+    \item \texttt{Bathrooms} – \texttt{Beds}
 \end{enumerate}
 
 These strong relationships highlight multicollinearity among capacity-related features. Such insights are essential for subsequent dimensionality reduction and feature engineering processes, ensuring that redundant variables are properly handled in later modeling steps.
 
 \subsection{Discretization}
 
-In this step, continuous numerical attributes were transformed into discrete categorical intervals (bins) to improve interpretability and facilitate later analyses such as clustering or rule-based modeling. Before discretization, all selected attributes were converted to numeric types, missing values were imputed using median-based strategies, and the \texttt{host\_response\_rate} column was rescaled to a 0–100 range when necessary.
+In this step, continuous numerical attributes were transformed into discrete categorical intervals (bins) to improve interpretability and facilitate later analyses such as clustering or rule-based modeling. Before discretization, all selected attributes were converted to numeric types, missing values were imputed using median-based strategies, and the \texttt{Host Response Rate} column was rescaled to a 0–100 range when necessary.
 
 \begin{table}[!t]
 \centering
@@ -739,28 +725,44 @@ In this step, continuous numerical attributes were transformed into discrete cat
     \begin{tabular}{|l|l|}
     \hline
     \textbf{Attribute} & \textbf{Bins (labels)} \\ \hline
-    \texttt{price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
-    \texttt{accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
-    \texttt{bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
-    \texttt{beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
-    \texttt{bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
-    \texttt{minimum\_nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
-    \texttt{availability\_365} & 0--30, 31--180, 181--365 \\ \hline
-    \texttt{number\_of\_reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
-    \texttt{review\_scores\_rating} & \textless 2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
-    \texttt{host\_response\_rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
+    \texttt{Price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
+    \texttt{Accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
+    \texttt{Bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+    \texttt{Beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+    \texttt{Bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
+    \texttt{Minimum Nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
+    \texttt{Availability 365} & 0--30, 31--180, 181--365 \\ \hline
+    \texttt{Number of Reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
+    \texttt{Review Scores Rating} & \textless 2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
+    \texttt{Host Response Rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
     \end{tabular}
 }
 \end{table}
 
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=\columnwidth]{./images/discretization.png}
-    \caption{Sample of discretized attribute values after binning.}
-    \label{fig:discretized_sample}
-\end{figure}
+\begin{table}[!t]
+\centering
+\caption{Sample of discretized attribute values after binning.}
+\label{fig:discretized_sample} % Keep the original label for consistency
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Price Bin} & \textbf{Accommodates Bin} & \textbf{Bedrooms Bin} & \textbf{Beds Bin} & \textbf{Bathrooms Bin} & \textbf{Minimum Nights Bin} & \textbf{Availability 365 Bin} & \textbf{Number of Reviews Bin} & \textbf{Review Scores Rating Bin} & \textbf{Host Response Rate Bin} \\
+\hline
+0 & 201-500 & 5-6 & 2 & 2 & 3 & 15-30 & 181-365 & 0 & 4.5-5 \\
+\hline
+1 & 101-200 & 2 & 1 & 0 & 2 & 15-30 & 0-30 & 0 & 4.5-5 \\
+\hline
+2 & 201-500 & 5-6 & 2 & 2 & 3 & 15-30 & 181-365 & 0 & 4.5-5 \\
+\hline
+3 & 0-50 & 2 & 0 & 0 & 0-1 & 0-1 & 181-365 & 0 & 2-3 \\
+\hline
+4 & 201-500 & 2 & 0 & 0 & 0-1 & 4-7 & 181-365 & 11-50 & 4.5-5 \\
+\hline
+\end{tabular}
+}
+\end{table}
 
-The table above defines the bin intervals used for each attribute, while Figure~\ref{fig:discretized_sample} presents a sample output showing the resulting binned categories. This discretization provides clearer interpretability, simplifies further data analysis, and helps balance numeric distributions across categories.
+The Table~\ref{tab:bins} defines the bin intervals used for each attribute, while Table~\ref{fig:discretized_sample} presents a sample output showing the resulting binned categories. This discretization provides clearer interpretability, simplifies further data analysis, and helps balance numeric distributions across categories.
 
 \subsection{Normalization and Standardization}
 
@@ -769,31 +771,67 @@ Before scaling, all numeric columns were checked for missing values, and any mis
 
 \paragraph{Standardization (Z-Score)}
 Each numeric feature was standardized using the formula:
-\[
+\begin{equation}
 z = \frac{x - \mu}{\sigma}
-\]
+\label{eq:zscore}
+\end{equation}
 where $\mu$ and $\sigma$ denote the mean and standard deviation, respectively.  
 This transformation centers the data around zero and scales it to unit variance, which is particularly useful for algorithms sensitive to variable magnitude differences.
 
-\begin{table}[!t]
+\begin{table}[h]
 \centering
 \caption{Example of standardized (Z-scored) feature values.}
-\label{tab:std}
-\includegraphics[width=\columnwidth]{./images/standardized_table.png}
+\label{tab:standardized_example}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+& \textbf{Price Std.} & \textbf{Latitude Std.} & \textbf{Longitude Std.} & \textbf{Accommodates Std.} & \textbf{Bathrooms Std.} & \textbf{Bedrooms Std.} & \textbf{Beds Std.} & \textbf{Minimum Nights Std.} & \textbf{Availability 365 Std.} & \textbf{Number of Reviews Std.} & \textbf{Review Scores Rating Std.} \\
+\hline
+0 & 0.206208 & 0.039945 & -0.713123 & 0.691962 & 1.296430 & 0.967283 & 0.482289 & 0.421051 & 1.273716 & -0.455116 & 0.247362 \\
+\hline
+1 & -0.1659467 & -0.048785 & -0.434160 & -0.705853 & -0.470454 & 0.203854 & -0.127408 & 0.421051 & -1.462531 & -0.455116 & 0.247362 \\
+\hline
+2 & 0.260096 & 0.108034 & -0.452929 & 0.691962 & 1.296430 & 0.967283 & 0.482289 & 0.421051 & 0.539052 & -0.455116 & 0.247362 \\
+\hline
+3 & -0.332670 & 0.362058 & 1.391588 & -0.705853 & -0.470454 & -0.565175 & -0.737105 & -0.584632 & 1.266219 & -0.442701 & -5.039833 \\
+\hline
+4 & -0.0525454 & -0.21903 & -1.052999 & -0.705853 & -0.470454 & -1.325485 & -0.737105 & -0.445917 & -0.015614 & 0.091138 & 0.330628 \\
+\hline
+\end{tabular}
+}
 \end{table}
 
 \paragraph{Normalization (Min–Max)}
 In addition, a min–max normalization was performed to scale all attributes into a fixed range of 0–1 according to:
-\[
-x' = \frac{x - x_{min}}{x_{max} - x_{min}}
-\]
+\begin{equation}
+x' = \frac{x - x_{\text{min}}}{x_{\text{max}} - x_{\text{min}}}
+\label{eq:minmax_norm}
+\end{equation}
 This method preserves the relationships between values while compressing different scales into a uniform interval.
 
-\begin{table}[!t]
+\noindent An example of the resulting normalized features is provided in Table~\ref{tab:normalized_example}.
+
+\begin{table}[h]
 \centering
 \caption{Example of normalized feature values in the [0,1] range.}
-\label{tab:norm}
-\includegraphics[width=\columnwidth]{./images/normalized_table.png}
+\label{tab:normalized_example}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+& \textbf{price\_norm} & \textbf{latitude\_norm} & \textbf{longitude\_norm} & \textbf{accommodates\_norm} & \textbf{bathrooms\_norm} & \textbf{bedrooms\_norm} & \textbf{beds\_norm} & \textbf{minimum\_nights\_norm} & \textbf{availability\_365\_norm} & \textbf{number\_of\_reviews\_norm} & \textbf{review\_scores\_rating\_norm} \\
+\hline
+0 & 0.006903 & 0.482930 & 0.381066 & 0.333333 & 0.06 & 0.06 & 0.06 & 0.025024 & 1.000000 & 0.000000 & 0.980 \\
+\hline
+1 & 0.002609 & 0.482101 & 0.419078 & 0.066667 & 0.02 & 0.04 & 0.02 & 0.025024 & 0.000000 & 0.000000 & 0.980 \\
+\hline
+2 & 0.007604 & 0.497546 & 0.416521 & 0.333333 & 0.06 & 0.06 & 0.06 & 0.025024 & 0.751507 & 0.000000 & 0.980 \\
+\hline
+3 & 0.000700 & 0.523463 & 0.667865 & 0.066667 & 0.02 & 0.02 & 0.02 & 0.000000 & 0.997260 & 0.000331 & 0.600 \\
+\hline
+4 & 0.004006 & 0.459810 & 0.334732 & 0.066667 & 0.02 & 0.00 & 0.02 & 0.003562 & 0.528767 & 0.014593 & 0.986 \\
+\hline
+\end{tabular}
+}
 \end{table}
 
 These transformations ensure that variables with different units or ranges contribute equally to subsequent analyses such as clustering or principal component analysis (PCA).
@@ -804,14 +842,31 @@ After discretization, categorical representations were created for the selected 
 
 Each possible price interval (e.g., 0–50, 51–100, 101–200, etc.) was transformed into a separate column taking a value of 1 (True) when a listing belonged to that range and 0 (False) otherwise. This transformation allows categorical data to be represented numerically without imposing any ordinal relationship between categories.
 
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=\columnwidth]{./images/one_hot_encoding.png}
-    \caption{One-hot encoded representation of the \texttt{price\_bin} attribute.}
-    \label{fig:one_hot}
-\end{figure}
+\begin{table}[h]
+\centering
+\caption{One-hot encoded representation of the \texttt{price\_bin} attribute.}
+\label{tab:one_hot_price}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+& \textbf{price\_std} & \textbf{price\_norm} & \textbf{price\_0-50} & \textbf{price\_51-100} & \textbf{price\_101-200} & \textbf{price\_201-500} & \textbf{price\_501-1000} & \textbf{price\_1001-5000} & \textbf{price\_5000+} \\
+\hline
+0 & 0.206208 & 0.006983 & False & False & False & True & False & False & False \\
+\hline
+1 & -0.169467 & 0.002659 & False & False & True & False & False & False & False \\
+\hline
+2 & 0.260096 & 0.007604 & False & False & False & True & False & False & False \\
+\hline
+3 & -0.332670 & 0.000780 & True & False & False & False & False & False & False \\
+\hline
+4 & -0.0525454 & 0.004006 & False & False & False & True & False & False & False \\
+\hline
+\end{tabular}
+}
+\end{table}
 
-As shown in Figure~\ref{fig:one_hot}, this encoding expands the single \texttt{price\_bin} column into multiple binary features such as \texttt{price\_0\_50}, \texttt{price\_51\_100}, and \texttt{price\_201\_500}.  
+
+As shown in Table~\ref{tab:one_hot_price}, this encoding expands the single \texttt{price\_bin} column into multiple binary features such as \texttt{price\_0\_50}, \texttt{price\_51\_100}, and \texttt{price\_201\_500}.  
 This process enables machine learning models to process categorical price data effectively while preserving the interpretability of price ranges.
 
 \subsection{Principal Component Analysis (PCA)}
@@ -819,7 +874,7 @@ This process enables machine learning models to process categorical price data e
 To reduce dimensionality and visualize feature variance, Principal Component Analysis (PCA) was applied to the standardized numerical attributes. The selected features included host-related metrics, accommodation capacity, pricing, and review information. Prior to transformation, missing values were imputed with median values, and all features were standardized to ensure equal contribution.
 
 \paragraph{2D PCA Visualization}
-A two-dimensional PCA projection was generated using the first two principal components. Each data point represents an individual listing, while the axes correspond to the two directions of maximum variance in the dataset.  
+A two-dimensional PCA projection was generated using the first two principal components. The first component $(\text{PC}_1)$ explains 34.1\% of the total variance, and the second component $(\text{PC}_2)$ explains 15.9\%. Together, the 2D projection retains a cumulative total of 50.0\% of the total variance present in the original dataset. Each data point represents an individual listing, while the axes correspond to the two directions of maximum variance. 
 
 \begin{figure}[!t]
     \centering
@@ -850,17 +905,17 @@ To enrich the dataset and improve model robustness, we applied a three–stage a
 
 \paragraph{Feature engineering}
 We derived interpretable ratios from existing variables to capture capacity and demand effects:
-\textit{price\_per\_person} = price / accommodates,
-\textit{price\_per\_bedroom} = price / bedrooms,
-\textit{occupancy\_ratio} = beds / bedrooms,
-and \textit{review\_frequency} = (number\_of\_reviews $\times$ 12) / availability\_365.
+\textit{Price Per Person} = Price / Accommodates,
+\textit{Price Per Bedroom} = Price / Bedrooms,
+\textit{Occupancy Ratio} = Beds / Bedrooms,
+and \textit{Review Frequency} = (Number of Reviews $\times$ 12) / Availability 365.
 All numeric attributes were median–imputed prior to downstream steps.
 
 \paragraph{Similarity–based synthesis}
 For each synthetic listing (10\% of the dataset), a base record was sampled and its three most similar neighbors were identified using standardized Euclidean distance over selected numeric attributes. New numeric values were generated as a Dirichlet–weighted average of the neighbors plus small noise; geographic coordinates were perturbed with a very small offset to preserve locality. Integer-like attributes were rounded and clipped to feasible ranges.
 
 \paragraph{Controlled noise injection}
-Proportional Gaussian noise ($\pm$5\%) was added to continuous variables of both the original and synthetic records, followed by clipping to realistic bounds (e.g., ratings in [0,5], response rate in [0,100], availability in [0,365]). The final augmented dataset consists of the noisy original records and the noisy synthetic records, with provenance flags (\texttt{source}, \texttt{is\_synthetic}) preserved for auditing.
+Proportional Gaussian noise ($\pm$5\%) was added to continuous variables of both the original and synthetic records, followed by clipping to realistic bounds (e.g., ratings in [0,5], response rate in [0,100], availability in [0,365]). Given the original dataset size of 45,533 records, and the generation of 10\% synthetic samples, the final augmented dataset consists of the noisy original records and the noisy synthetic records (approximately 4,553 new samples), resulting in a total size of roughly 50,086 records to ensure robust model training.
 
 \paragraph{Rationale and safeguards}
 This strategy increases variability while maintaining the original data manifold. Median imputation and standardization avoid bias from missingness and scale differences; rounding/clipping enforce semantic validity; locality–preserving coordinate noise limits geographic drift. In model training, scaling and imputation should be fitted on the training split only to prevent information leakage.
@@ -890,7 +945,7 @@ In future stages of the project, particularly during regression analysis, an add
 
 
 \subsection{Source}
-The dataset is from Inside Airbnb, Los Angeles, California (September 04, 2024). It is available at \footnote{//insideairbnb.com/get-the-data.html}.
+The dataset is from Inside Airbnb, Los Angeles, California (September 04, 2024).
 % conference papers do not normally have an appendix
 
 % trigger a \newpage just before the given reference
