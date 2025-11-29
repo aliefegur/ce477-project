@@ -438,7 +438,7 @@ This study uses a dataset about Airbnb properties in Los Angeles, California\cit
 Airbnb has a big effect on the housing market. This dataset helps researchers, analysts, and real estate professionals study how short-term rentals affect the local economy and housing. It can show popular locations, seasonal trends, and which types of properties and amenities are most used.
 
 \subsection{Dataset Content}
-The dataset has the following information in around 45.533 samples and 25 attributes:
+The dataset has the following information in 45.533 samples and 25 attributes:
 
 \begin{itemize}
     \item \textbf{Id:} Unique number for each property.
@@ -494,12 +494,16 @@ A preliminary inspection was conducted to understand the structure and detect po
 Statistical summaries were generated to reveal the range and variance of each numerical feature.
 
 \subsection{Exploratory Data Analysis (EDA)}
-To explore the dataset’s characteristics and identify possible patterns, several visualizations were created:
+To understand the dataset and find patterns, we created several visualizations:
+
 \begin{itemize}
-    \item \textbf{Bar Charts} – Used to analyze categorical feature frequencies such as neighborhood distribution or property type counts.
-    \item \textbf{Line Plots} – Visualize how numerical variables (e.g., prices or review counts) vary across different categorical dimensions.
-    \item \textbf{Box Plots} – Illustrate the spread of numerical attributes and help detect outliers.
-    \item \textbf{Scatter Plots} – Used to investigate pairwise correlations between continuous attributes such as price, bedrooms, and number of reviews.
+    \item \textbf{Bar Charts} – As shown in Fig.~\ref{fig:room_type_count}, most listings in the Los Angeles Airbnb market are entire homes and apartments, followed by private rooms. Fig.~\ref{fig:avg_price_room_type} compares the average daily prices. It shows that hotel rooms are the most expensive, while shared rooms are the cheapest option. We also looked at location prices in Fig.~\ref{fig:avg_price_neighborhood}. It shows that listings in the "City of Los Angeles" generally have lower daily prices than those in "Other Cities" or "Unincorporated Areas." We also found patterns related to hosts. Fig.~\ref{fig:avg_rating_superhost} shows that Superhosts get slightly higher review scores than regular hosts.
+
+   \item \textbf{Distribution Analysis} – We looked at the distribution of host response times and review ratings. Fig.~\ref{fig:host_response_time} shows that most hosts reply within an hour. This indicates that active hosts are usually very quick to respond. Additionally, Fig.~\ref{fig:review_scores_rating} shows that review scores are mostly high (between 4.0 and 5.0). This suggests that guests generally give positive ratings, regardless of how many reviews a listing has.
+
+    \item \textbf{Geographical Analysis} – To visualize where the listings are, we mapped their coordinates. As seen in Fig.~\ref{fig:geo}, most Airbnb listings are in the central and western parts of Los Angeles, especially near downtown and coastal areas like Santa Monica. There are fewer listings in the outer areas, which matches the population distribution of the city.
+
+    \item \textbf{Scatter Plots} – We used scatter plots to see the relationships between price, capacity, and reviews. Fig.~\ref{fig:accommodates} shows that the highest daily prices are usually for listings that hold either very few people or very large groups. Fig.~\ref{fig:review_price} shows that expensive listings usually have high ratings. This suggests that hosts with good ratings can charge higher prices. Finally, Fig.~\ref{fig:review_count} shows that ratings remain high even when a listing has a large number of reviews.
 \end{itemize}
 
 \begin{figure}[h]
@@ -542,7 +546,7 @@ The first five rows of the dataset include typical attributes such as:
 \subsection{Missing Values}
 
 
-The most missing values are found in columns as shown in Table~\ref{tab:missing_values}.
+The missing values are found in columns as shown in Table~\ref{tab:missing_values}.
 
 \begin{table}[h]
 \centering
@@ -564,7 +568,7 @@ Host Name & 2 \\
 Name & 1 \\
 \hline
 \end{tabular} 
-\caption{Top missing values in the dataset.}
+\caption{Missing values in the dataset.}
 \label{tab:missing_values} 
 \end{table}
 
@@ -776,7 +780,7 @@ z = \frac{x - \mu}{\sigma}
 \label{eq:zscore}
 \end{equation}
 where $\mu$ and $\sigma$ denote the mean and standard deviation, respectively.  
-This transformation centers the data around zero and scales it to unit variance, which is particularly useful for algorithms sensitive to variable magnitude differences.
+This transformation centers the data around zero and scales it to unit variance. \textbf{It is important to note that because this method centers the distribution at zero, values below the average become negative.} For example, if a listing's price is lower than the dataset's average price, its standardized value will be negative. This indicates its position relative to the mean, not a negative financial cost. This technique is particularly useful for algorithms sensitive to variable magnitude differences.
 
 \begin{table}[h]
 \centering
