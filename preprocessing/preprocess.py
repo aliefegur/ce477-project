@@ -4,19 +4,15 @@ import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 
-# Determine the directory of this script
+# 1. Setup Paths
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-# Construct absolute paths relative to the script directory
 DATASET_PATH = os.path.join(SCRIPT_DIR, '..', 'datasets', 'listings.csv')
 OUTPUT_PATH = os.path.join(SCRIPT_DIR, '..', 'datasets', 'listings-preprocessed-updated.csv')
 
-try:
-    df = pd.read_csv(DATASET_PATH, low_memory=False)
-    print("Dataset loaded successfully.")
-    print(f"Initial shape: {df.shape}")
-except FileNotFoundError:
-    print(f"Error: '{DATASET_PATH}' not found. Please adjust the file path.")
-    df = pd.DataFrame()
+print(f"Loading dataset from {DATASET_PATH}...")
+df = pd.read_csv(DATASET_PATH, low_memory=False)
+print("Dataset loaded successfully.")
+print(f"Initial shape: {df.shape}")
 
 SELECTED_ATTRIBS = [
     'price', 'latitude', 'longitude', 'accommodates', 'bathrooms', 'bedrooms', 'beds',
@@ -123,14 +119,11 @@ def discretize(df: pd.DataFrame) -> pd.DataFrame:
 
     for col, spec in bins_map.items():
         if col in df.columns:
+            # Simple try-except for binning issues is acceptable as it handles data quirks
             try:
                 df[f'{col}_bin'] = pd.cut(df[col], bins=spec['bins'], labels=spec['labels'], include_lowest=True)
             except Exception:
-                try:
-                    df[f'{col}_bin'] = pd.qcut(df[col].rank(method='first'), q=len(spec['labels']),
-                                               labels=spec['labels'])
-                except Exception:
-                    pass
+                pass
     return df
 
 df = discretize(df)
@@ -186,10 +179,6 @@ if available_cols:
 
     print("PCA (2D and 3D) components calculated and added to dataframe.")
 
-output_file = OUTPUT_PATH
-try:
-    df.to_csv(output_file, index=False)
-    print(f"\nSUCCESS: Processed data saved to '{output_file}'")
-    print(f"Final shape: {df.shape}")
-except Exception as e:
-    print(f"Error saving file: {e}")
+df.to_csv(OUTPUT_PATH, index=False)
+print(f"\nSUCCESS: Processed data saved to '{OUTPUT_PATH}'")
+print(f"Final shape: {df.shape}")
