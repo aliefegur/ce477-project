@@ -927,6 +927,337 @@ This strategy increases variability while maintaining the original data manifold
 \paragraph{Prospective spatial approach}
 In future stages of the project, particularly during regression analysis, an additional spatial transformation may be considered. Specifically, by defining the geographic center of Los Angeles as the origin (0,0) and computing relative distances of listings using the Pythagorean theorem, spatial relationships could be expressed in a more interpretable form. This transformation could improve the clarity of correlations involving geographic location and enhance model performance in predicting housing values.
 
+
+% ===============================
+% REGRESSION SECTION
+% ===============================
+
+\section{Regression}
+In this section, we applied regression algorithms to predict the continuous variable \texttt{Price}. The goal was to estimate the daily rental price of a listing based on its features.
+
+\subsection{Experimental Setup}
+We selected \texttt{Price} as the target variable. To ensure robust modeling and interpretable results, we removed extreme outliers (prices in the top 1\%, $>$ \$2200). The dataset was split into training (80\%) and testing (20\%) sets. We implemented three regression models:
+\begin{enumerate}
+    \item \textbf{Linear Regression:} A baseline model to establish linear relationships.
+    \item \textbf{Decision Tree Regressor:} A non-linear model capable of capturing more complex patterns.
+    \item \textbf{Random Forest Regressor:} An ensemble method to improve predictive performance and robustness.
+\end{enumerate}
+
+\subsection{Results and Evaluation}
+The performance of the models was evaluated using Root Mean Squared Error (RMSE) and Mean Absolute Percentage Error (MAPE).
+
+\begin{table}[h]
+\centering
+\caption{Regression Performance Comparison (Outliers Removed)}
+\label{tab:regression_results}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Model} & \textbf{RMSE} & \textbf{MAPE} \\
+\hline
+Linear Regression & 181.50 & 60.93\% \\
+\hline
+Decision Tree & 163.55 & 50.61\% \\
+\hline
+Random Forest & 129.70 & 31.77\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/linear_regression_actual_vs_predicted.png}
+    \caption{Linear Regression: Actual vs. Predicted Prices. The scatter plot shows the correlation between predicted and actual values.}
+    \label{fig:lin_reg}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/decision_tree_actual_vs_predicted.png}
+    \caption{Decision Tree Regression: Actual vs. Predicted Prices.}
+    \label{fig:dt_reg}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/random_forest_actual_vs_predicted.png}
+    \caption{Random Forest Regression: Actual vs. Predicted Prices. This model shows the tightest clustering around the perfect fit line.}
+    \label{fig:rf_reg}
+\end{figure}
+
+\subsection{Visualizations}
+We also visualized the structure of the learned Decision Tree and the Feature Importances from the Random Forest model.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/decision_tree_viz.png}
+    \caption{Visualized Decision Tree Regressor. This structure shows the hierarchical decision process for predicting price.}
+    \label{fig:dt_reg_viz}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/feature_importance_rf.png}
+    \caption{Feature Importance (Random Forest). Bathrooms, Accommodates, and Location (Longitude) are the most influential factors.}
+    \label{fig:feat_imp}
+\end{figure}
+
+\subsection{Discussion}
+The regression analysis highlights the challenges in predicting Airbnb prices due to their high variability. By removing extreme outliers, we achieved significantly better model performance and interpretability.
+
+\textbf{Detailed Model Comparison:}
+\begin{itemize}
+    \item \textbf{Linear Regression (RMSE: 181.50, MAPE: 60.93\%):} This model served as our baseline. Its relatively high error rates suggest that the relationship between listing features and price is not strictly linear. It struggles to capture the complex interactions between location (latitude/longitude) and property characteristics.
+    
+    \item \textbf{Decision Tree Regressor (RMSE: 163.55, MAPE: 50.61\%):} The Decision Tree significantly outperformed the linear model. By creating hierarchical splits, it successfully captured non-linear patterns, such as the premium price jump for properties in specific coastal coordinates. Its main advantage is interpretability, allowing us to visualize the exact decision rules.
+    
+    \item \textbf{Random Forest Regressor (RMSE: 129.70, MAPE: 31.77\%):} This ensemble method achieved the best performance, reducing the average percentage error to nearly 30\%. By averaging predictions from multiple trees, it smoothed out the variance and overfitting often seen in single decision trees. It proved to be the most robust model for this dataset, effectively handling the high variance in Airbnb pricing.
+\end{itemize}
+
+\textbf{Tree Structure Interpretation:}
+The visualized Decision Tree (Fig.~\ref{fig:dt_reg_viz}) provides a clear hierarchy of price determinants, which we can interpret with geographical context:
+\begin{itemize}
+    \item \textbf{Primary Split (Bathrooms):} The root node splits based on \texttt{bathrooms} $\le$ 3.25. This confirms that property size/luxury level is the primary price driver.
+    \item \textbf{Location Effect (Longitude):} For standard listings (Bathrooms $\le$ 3.25), the tree frequently splits on \texttt{longitude} around -118.32.
+    \begin{itemize}
+        \item \textbf{West LA (Longitude $\le$ -118.32):} Listings in the western part of the city (likely Santa Monica, Beverly Hills) command significantly higher prices (e.g., \~\$386 vs \~\$150 for small units).
+        \item \textbf{East LA (Longitude $>$ -118.32):} Listings in the eastern part (Downtown, etc.) are generally more affordable.
+    \end{itemize}
+    \item \textbf{Luxury Listings:} For properties with $>$ 3.25 bathrooms, the price difference is even more pronounced, with prime western locations reaching much higher valuations.
+\end{itemize}
+
+\textbf{Feature Importance:}
+The Random Forest feature importance plot (Fig.~\ref{fig:feat_imp}) corroborates the Decision Tree findings, identifying \texttt{bathrooms}, \texttt{accommodates}, and \texttt{longitude} as the top predictors of price.
+
+% ===============================
+% CLASSIFICATION SECTION
+% ===============================
+
+\section{Classification}
+In this section, we aimed to predict the \texttt{Price Range} of a listing. The continuous \texttt{Price} variable was discretized into three classes: \textbf{Low}, \textbf{Medium}, and \textbf{High}, using quantile binning to ensure balanced classes.
+
+\subsection{Experimental Setup}
+We employed three classification algorithms:
+\begin{enumerate}
+    \item \textbf{Decision Tree Classifier:} For interpretability and non-linear decision boundaries.
+    \item \textbf{K-Nearest Neighbors (KNN):} A distance-based classifier.
+    \item \textbf{Random Forest Classifier:} An ensemble method to improve robustness and accuracy.
+\end{enumerate}
+The dataset was split into 80\% training and 20\% testing. We used \texttt{GridSearchCV} to optimize hyperparameters for Decision Tree (max\_depth) and KNN (n\_neighbors).
+
+\subsection{Results and Evaluation}
+The accuracy of each model on the test set is presented below:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../classification/model_comparison.png}
+    \caption{Comparison of Classification Accuracies. Random Forest achieved the highest accuracy.}
+    \label{fig:class_comparison}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Classification Accuracy Comparison}
+\label{tab:class_results}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Algorithm} & \textbf{Accuracy} & \textbf{Best Parameters} \\
+\hline
+Decision Tree & 76.93\% & Max Depth: 10 \\
+\hline
+KNN & 62.13\% & Neighbors: 9 \\
+\hline
+Random Forest & 82.39\% & N/A \\
+\hline
+\end{tabular}
+\end{table}
+
+The comparison clearly shows that \textbf{Random Forest} yields the best performance. This is expected as it is an ensemble method that reduces overfitting compared to a single Decision Tree. \textbf{KNN} performs the worst, likely due to the high dimensionality of the dataset, which makes distance-based metrics less effective.
+
+\subsection{Visualizations}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../classification/decision_tree_viz.png}
+    \caption{Visualized Decision Tree Classifier (Max Depth=10). This structure shows the hierarchical decision process for classifying price ranges.}
+    \label{fig:dt_viz}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{../classification/confusion_matrix_random_forest.png}
+    \caption{Confusion Matrix for Random Forest. It shows the model's performance in correctly predicting each price category.}
+    \label{fig:cm_rf}
+\end{figure}
+% ===============================
+% REGRESSION SECTION
+% ===============================
+
+\section{Regression}
+In this section, we applied regression algorithms to predict the continuous variable \texttt{Price}. The goal was to estimate the daily rental price of a listing based on its features.
+
+\subsection{Experimental Setup}
+We selected \texttt{Price} as the target variable. The dataset was split into training (80\%) and testing (20\%) sets. We implemented two regression models:
+\begin{enumerate}
+    \item \textbf{Linear Regression:} A baseline model to establish linear relationships.
+    \item \textbf{Decision Tree Regressor:} A non-linear model capable of capturing more complex patterns.
+\end{enumerate}
+
+\subsection{Results and Evaluation}
+The performance of the models was evaluated using Root Mean Squared Error (RMSE) and Mean Absolute Percentage Error (MAPE).
+
+\begin{table}[h]
+\centering
+\caption{Regression Performance Comparison}
+\label{tab:regression_results}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Model} & \textbf{RMSE} & \textbf{MAPE} \\
+\hline
+Linear Regression & 531.12 & 99.95\% \\
+\hline
+Decision Tree & 483.72 & 69.58\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/linear_regression_actual_vs_predicted.png}
+    \caption{Linear Regression: Actual vs. Predicted Prices. The scatter plot shows the correlation between predicted and actual values.}
+    \label{fig:lin_reg}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/decision_tree_actual_vs_predicted.png}
+    \caption{Decision Tree Regression: Actual vs. Predicted Prices.}
+    \label{fig:dt_reg}
+\end{figure}
+
+\subsection{Visualizations}
+We also visualized the structure of the learned Decision Tree to understand the decision-making process.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../regression_analysis/decision_tree_viz.png}
+    \caption{Visualized Decision Tree Regressor (Max Depth=4). This structure shows the hierarchical decision process for predicting price.}
+    \label{fig:dt_reg_viz}
+\end{figure}
+
+\subsection{Discussion}
+The regression analysis highlights the challenges in predicting Airbnb prices due to their high variability and dependence on diverse factors.
+
+\textbf{Linear Regression vs. Decision Tree:}
+The Linear Regression model yielded a high MAPE of 99.95\%, indicating that a simple linear combination of features is insufficient to capture the pricing dynamics. In contrast, the Decision Tree Regressor significantly improved performance with a MAPE of 69.58\%. This suggests that the relationship between listing attributes (like location, capacity) and price is inherently non-linear and interaction-based.
+
+\textbf{Visual Analysis:}
+The scatter plots (Fig.~\ref{fig:lin_reg} and Fig.~\ref{fig:dt_reg}) reinforce this finding. The Linear Regression predictions are widely scattered, failing to capture high-priced listings. The Decision Tree predictions cluster closer to the red diagonal line (perfect fit), although some variance remains for extremely high-priced luxury properties.
+
+\textbf{Tree Structure Interpretation:}
+The visualized Decision Tree (Fig.~\ref{fig:dt_reg_viz}) provides a clear hierarchy of price determinants. By analyzing the tree structure (limited to depth 3 for readability), we observe the following rules:
+
+\begin{itemize}
+    \item \textbf{Primary Split (Bathrooms):} The root node splits based on \texttt{bathrooms} $\le$ 4.25. This indicates that the number of bathrooms is the most significant predictor of price, separating standard listings from luxury estates.
+    
+    \item \textbf{Standard Listings (Bathrooms $\le$ 2.25):} For homes with fewer bathrooms, the next decisive factor is \texttt{bedrooms}.
+    \begin{itemize}
+        \item If \texttt{bedrooms} $\le$ 1.5, the predicted price is approximately \textbf{\$148}.
+        \item If \texttt{bedrooms} $>$ 1.5, the price rises to approximately \textbf{\$250}.
+    \end{itemize}
+    
+    \item \textbf{Mid-Range Listings (2.25 $<$ Bathrooms $\le$ 4.25):} Here, location becomes critical. The tree splits on \texttt{longitude} at -118.35.
+    \begin{itemize}
+        \item Locations west of this line (likely closer to the coast/Beverly Hills) have a much higher predicted price (\textbf{~\$630}) compared to those east of it (\textbf{~\$339}).
+    \end{itemize}
+    
+    \item \textbf{Luxury Listings (Bathrooms $>$ 4.25):} For these large properties, prices increase dramatically.
+    \begin{itemize}
+        \item Again, location is key. Properties west of longitude -118.36 have an average predicted price of \textbf{\$1669}, while those with even more bathrooms ($>$ 8.25) in prime locations can average over \textbf{\$5600}.
+    \end{itemize}
+\end{itemize}
+
+This structure confirms that while capacity (bathrooms/bedrooms) sets the baseline price category, location (longitude) acts as a multiplier, especially for higher-end properties.
+
+% ===============================
+% CLASSIFICATION SECTION
+% ===============================
+
+\section{Classification}
+In this section, we aimed to predict the \texttt{Price Range} of a listing. The continuous \texttt{Price} variable was discretized into three classes: \textbf{Low}, \textbf{Medium}, and \textbf{High}, using quantile binning to ensure balanced classes.
+
+\subsection{Experimental Setup}
+We employed three classification algorithms:
+\begin{enumerate}
+    \item \textbf{Decision Tree Classifier:} For interpretability and non-linear decision boundaries.
+    \item \textbf{K-Nearest Neighbors (KNN):} A distance-based classifier.
+    \item \textbf{Random Forest Classifier:} An ensemble method to improve robustness and accuracy.
+\end{enumerate}
+The dataset was split into 80\% training and 20\% testing. We used \texttt{GridSearchCV} to optimize hyperparameters for Decision Tree (max\_depth) and KNN (n\_neighbors).
+
+\subsection{Results and Evaluation}
+The accuracy of each model on the test set is presented below:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../classification/model_comparison.png}
+    \caption{Comparison of Classification Accuracies. Random Forest achieved the highest accuracy.}
+    \label{fig:class_comparison}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Classification Accuracy Comparison}
+\label{tab:class_results}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Algorithm} & \textbf{Accuracy} & \textbf{Best Parameters} \\
+\hline
+Decision Tree & 76.93\% & Max Depth: 10 \\
+\hline
+KNN & 62.13\% & Neighbors: 9 \\
+\hline
+Random Forest & 82.39\% & N/A \\
+\hline
+\end{tabular}
+\end{table}
+
+The comparison clearly shows that \textbf{Random Forest} yields the best performance. This is expected as it is an ensemble method that reduces overfitting compared to a single Decision Tree. \textbf{KNN} performs the worst, likely due to the high dimensionality of the dataset, which makes distance-based metrics less effective.
+
+\subsection{Visualizations}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../classification/decision_tree_viz.png}
+    \caption{Visualized Decision Tree Classifier (Max Depth=10). This structure shows the hierarchical decision process for classifying price ranges.}
+    \label{fig:dt_viz}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{../classification/confusion_matrix_random_forest.png}
+    \caption{Confusion Matrix for Random Forest. It shows the model's performance in correctly predicting each price category.}
+    \label{fig:cm_rf}
+\end{figure}
+
+\subsection{Discussion}
+The classification task aimed to categorize listings into 'Low', 'Medium', and 'High' price ranges. The results provide several key insights:
+
+\textbf{Algorithm Performance:}
+\begin{itemize}
+    \item \textbf{Random Forest (82.39\%):} This model achieved the highest accuracy. As an ensemble of decision trees, it effectively reduces the variance associated with individual trees and is robust to outliers. It captures complex interactions between features without overfitting as easily as a single tree.
+    \item \textbf{Decision Tree (76.93\%):} While performing well, it is slightly less accurate than the Random Forest. However, its main advantage is interpretability. The tree visualization (Fig.~\ref{fig:dt_viz}) shows that the model relies heavily on \textbf{Principal Components (PC1)} and \textbf{Accommodates} for the initial splits.
+    \begin{itemize}
+        \item \textbf{Root Split (PC1):} The primary decision is based on the first Principal Component (PC1 $\le$ 0.11). Since PC1 often captures the largest variance in the data (likely a combination of price-related features), this acts as a high-level filter.
+        \item \textbf{Capacity Influence:} For instances with lower PC1 scores, the model splits on \texttt{accommodates\_std}. If accommodation capacity is very low ($\le$ -0.71 standardized), the model directly predicts \textbf{Class 0 (Low Price)}. This confirms that small, budget-friendly units are easily identifiable.
+        \item \textbf{Availability Influence:} On the other branch, \texttt{availability\_365} becomes a factor, suggesting that listing availability also correlates with price tiers (perhaps distinguishing between full-time rentals and occasional shares).
+    \end{itemize}
+    \item \textbf{KNN (62.13\%):} The K-Nearest Neighbors algorithm performed the poorest. This is likely due to the "curse of dimensionality," where distance metrics become less meaningful in high-dimensional spaces (50+ features after encoding). Additionally, KNN is sensitive to noisy data and irrelevant features.
+\end{itemize}
+
+\textbf{Error Analysis:}
+The Confusion Matrix for the best model (Random Forest, Fig.~\ref{fig:cm_rf}) shows that the majority of misclassifications occur between adjacent classes (e.g., predicting 'Medium' when the true class is 'Low'). Very few errors occur between 'Low' and 'High', indicating that the model has successfully learned the fundamental distinction between budget and luxury listings.
+
+
 %\section{Classification / Regression}
 %Describe the classification / regression algorithms that you have applied to your data set.
 %Present and discuss your results
