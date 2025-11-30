@@ -148,8 +148,8 @@ plt.close()
 print("\nGenerating Decision Tree Visualization...")
 dt_model = best_estimators['Decision Tree']
 
-plt.figure(figsize=(20, 10), dpi=150) # High DPI for clarity
-plot_tree(dt_model, feature_names=selected_features, filled=True, rounded=True, fontsize=10, precision=2)
+plt.figure(figsize=(35, 15), dpi=150) # Increased size for better readability
+plot_tree(dt_model, feature_names=selected_features, filled=True, rounded=True, fontsize=8, precision=2)
 plt.title("Decision Tree Regressor Rules (Visualized)")
 plt.tight_layout()
 plt.savefig(os.path.join(OUTPUT_DIR, 'decision_tree_viz.png'))
