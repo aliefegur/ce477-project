@@ -1,4 +1,9 @@
+import os
 import pandas as pd
+
+# Determine the directory of this script
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATASET_PATH = os.path.join(SCRIPT_DIR, '..', 'datasets', 'listings-preprocessed-updated.csv')
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -7,7 +12,7 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn.metrics import mean_squared_error, mean_absolute_percentage_error
 from sklearn.impute import SimpleImputer
 
-file_path = 'datasets/listings-preprocessed-updated.csv'
+file_path = DATASET_PATH
 print(f"Loading dataset from {file_path}...")
 
 try:

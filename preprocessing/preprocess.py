@@ -1,24 +1,27 @@
-
+import os
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 
+# Determine the directory of this script
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+# Construct absolute paths relative to the script directory
+DATASET_PATH = os.path.join(SCRIPT_DIR, '..', 'datasets', 'listings.csv')
+OUTPUT_PATH = os.path.join(SCRIPT_DIR, '..', 'datasets', 'listings-preprocessed-updated.csv')
+
 try:
-    df = pd.read_csv("datasets/listings.csv", low_memory=False)
+    df = pd.read_csv(DATASET_PATH, low_memory=False)
     print("Dataset loaded successfully.")
     print(f"Initial shape: {df.shape}")
 except FileNotFoundError:
-    print("Error: 'datasets/listings.csv' not found. Please adjust the file path.")
+    print(f"Error: '{DATASET_PATH}' not found. Please adjust the file path.")
     df = pd.DataFrame()
-
-
 
 SELECTED_ATTRIBS = [
     'price', 'latitude', 'longitude', 'accommodates', 'bathrooms', 'bedrooms', 'beds',
     'minimum_nights', 'availability_365', 'number_of_reviews', 'review_scores_rating', 'host_response_rate'
 ]
-
 
 def _to_numeric(df: pd.DataFrame, cols) -> pd.DataFrame:
     for c in cols:
@@ -29,7 +32,6 @@ def _to_numeric(df: pd.DataFrame, cols) -> pd.DataFrame:
             )
     return df
 
-
 df = _to_numeric(df, SELECTED_ATTRIBS)
 
 if 'host_response_rate' in df.columns:
@@ -37,9 +39,6 @@ if 'host_response_rate' in df.columns:
         df['host_response_rate'] = df['host_response_rate'] * 100
 
 print("\nData cleaned (symbols removed, types fixed).")
-
-
-
 
 def impute_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
@@ -73,11 +72,8 @@ def impute_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     df = df.fillna(fill_defaults)
     return df
 
-
 df = impute_missing_values(df)
 print("Missing values imputed.")
-
-
 
 def discretize(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
@@ -137,10 +133,8 @@ def discretize(df: pd.DataFrame) -> pd.DataFrame:
                     pass
     return df
 
-
 df = discretize(df)
 print("Discretization complete.")
-
 
 numeric_cols = [c for c in SELECTED_ATTRIBS if c in df.columns]
 
@@ -160,11 +154,9 @@ for col in numeric_cols:
 
 print("Standardization and Normalization complete.")
 
-
 if 'price_bin' in df.columns:
     df = pd.get_dummies(df, columns=['price_bin'], prefix='price', prefix_sep='_', drop_first=False)
     print("One-Hot Encoding applied (price_bin).")
-
 
 numeric_cols_pca = [
     'host_response_rate', 'accommodates', 'bathrooms', 'bedrooms',
@@ -194,8 +186,7 @@ if available_cols:
 
     print("PCA (2D and 3D) components calculated and added to dataframe.")
 
-
-output_file = "datasets/listings-preprocessed-updated.csv"
+output_file = OUTPUT_PATH
 try:
     df.to_csv(output_file, index=False)
     print(f"\nSUCCESS: Processed data saved to '{output_file}'")
