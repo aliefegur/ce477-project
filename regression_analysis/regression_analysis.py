@@ -52,6 +52,17 @@ print(f"Selected Features: {selected_features}")
 X = df[selected_features]
 y = df[target_col]
 
+# Outlier Removal: Filter out extreme prices (e.g., top 1%)
+# Airbnb data often has unrealistic prices (e.g., 10,000+) which ruin regression plots.
+price_threshold = df[target_col].quantile(0.99)
+print(f"Removing outliers: Keeping prices below ${price_threshold:.2f}")
+initial_len = len(df)
+df = df[df[target_col] < price_threshold]
+print(f"Removed {initial_len - len(df)} rows (outliers).")
+
+X = df[selected_features]
+y = df[target_col]
+
 # Impute missing values in features
 imputer = SimpleImputer(strategy='median')
 X_imputed = pd.DataFrame(imputer.fit_transform(X), columns=selected_features)
