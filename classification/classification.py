@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.tree import DecisionTreeClassifier, plot_tree, export_text
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix
@@ -114,12 +114,18 @@ for name, mp in models_params.items():
 # Decision Tree Görselleştirme (En iyi parametrelerle)
 print("\nGenerating Decision Tree visualization...")
 dt_model = best_estimators["Decision Tree"]
-plt.figure(figsize=(20, 10))
-plot_tree(dt_model, feature_names=X.columns, class_names=target_names, filled=True, rounded=True, fontsize=10)
-plt.title(f"Decision Tree (Best Params: {models_params['Decision Tree']['params']})") # Basit başlık
+plt.figure(figsize=(24, 12), dpi=100) # Increased size and DPI
+# Limiting depth to 3 for visualization readability, even if model is deeper
+plot_tree(dt_model, feature_names=X.columns, class_names=target_names, filled=True, rounded=True, fontsize=12, max_depth=3)
+plt.title(f"Decision Tree Visualization (Top 3 Levels)") 
 plt.tight_layout()
 plt.savefig(os.path.join(OUTPUT_DIR, 'decision_tree_viz.png'))
 plt.close()
+
+# Export Tree Rules to Text
+print("\nDecision Tree Rules (Top Levels):")
+tree_rules = export_text(dt_model, feature_names=list(X.columns), max_depth=3)
+print(tree_rules)
 
 # Karşılaştırma Grafiği
 print("Generating Model Comparison chart...")
