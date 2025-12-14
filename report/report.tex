@@ -427,7 +427,7 @@ Because location plays a key role in Airbnb's growth, researchers have become in
 
 A study by Zhang and Fu\cite{zhang2022spatial} analyzed Airbnb listings in Los Angeles and found that they exhibited positive clustering, exhibiting a distinct center-periphery pattern. High-high (HH) clusters were located in central areas, while low-low (LL) clusters were located in outlying areas. The study identified factors such as population, income, rent, housing units, distance to Hollywood, and points of interest (POI) as key variables influencing these patterns.
 
-Koster et al. (2021)\cite{koster2021short} found that Home Sharing Ordinances (HSOs) in Los Angeles County reduced short-term rental listings by approximately 50\% and housing prices and rents by approximately 2\%. This effect can be explained by the reduced profitability of using homes for short term rentals rather than long term residences. Airbnb activity in popular tourist areas within 2.5 km of Hollywood has been estimated to increase property values by up to 15\%.
+Koster et al.\cite{koster2021short} found that Home Sharing Ordinances (HSOs) in Los Angeles County reduced short-term rental listings by approximately 50\% and housing prices and rents by approximately 2\%. This effect can be explained by the reduced profitability of using homes for short term rentals rather than long term residences. Airbnb activity in popular tourist areas within 2.5 km of Hollywood has been estimated to increase property values by up to 15\%.
 Airbnb's rapid growth has provided several benefits, such as providing hosts with additional income and supporting local tourism. However, this expansion has also created challenges, such as housing affordability, taxation, and neighborhood issues such as noise and waste. For example, a study conducted in Barcelona showed that Airbnb activity increased average rents by 1.9\% and housing prices by 3.7\%. Because of these impacts, city planners and local governments are now focusing more on monitoring and regulating short term rentals.
 
 
@@ -479,9 +479,6 @@ This dataset has many listings from different neighborhoods in Los Angeles. It c
 The dataset used in this project was obtained from Kaggle. It represents a real-world, unprocessed dataset containing both categorical and numerical attributes related to property listings. 
 The raw data has not been pre-cleaned before analysis. 
 Therefore, several irregularities such as missing values, inconsistent entries, and outliers were present.
-
-Unlike many supervised learning datasets, this one does not contain a dedicated target variable. 
-Instead, the dataset was explored to understand patterns and relationships among features, such as property characteristics, availability, and pricing.
 
 The dataset includes the following general components:
 \begin{itemize}
@@ -941,7 +938,7 @@ We employed three classification algorithms:
 The dataset was split into 80\% training and 20\% testing. We used \texttt{GridSearchCV} to optimize hyperparameters for Decision Tree (max\_depth) and KNN (n\_neighbors).
 
 \subsection{Results and Evaluation}
-The accuracy of each model on the test set is presented below:
+The accuracy of each model on the test set is visualized in Fig.~\ref{fig:class_comparison} and detailed in Table~\ref{tab:class_results}:
 
 \begin{figure}[h]
     \centering
@@ -1081,11 +1078,11 @@ The regression analysis highlights the challenges in predicting Airbnb prices du
 
 \textbf{Detailed Model Comparison:}
 \begin{itemize}
-    \item \textbf{Linear Regression (RMSE: 181.50, MAPE: 60.93\%):} This model served as our baseline. Its relatively high error rates suggest that the relationship between listing features and price is not strictly linear. It struggles to capture the complex interactions between location (latitude/longitude) and property characteristics.
+    \item \textbf{Linear Regression (RMSE: 181.50, MAPE: 60.93\%):} This model served as our baseline. As seen in the scatter plot in Fig.~\ref{fig:lin_reg}, the significant spread of data points and relatively high error rates suggest that the relationship between listing features and price is not strictly linear. It struggles to capture the complex interactions between location (latitude/longitude) and property characteristics.
     
-    \item \textbf{Decision Tree Regressor (RMSE: 163.55, MAPE: 50.61\%):} The Decision Tree significantly outperformed the linear model. By creating hierarchical splits, it successfully captured non-linear patterns, such as the premium price jump for properties in specific coastal coordinates. Its main advantage is interpretability, allowing us to visualize the exact decision rules.
+    \item \textbf{Decision Tree Regressor (RMSE: 163.55, MAPE: 50.61\%):} The Decision Tree significantly outperformed the linear model (see Fig.~\ref{fig:dt_reg}). By creating hierarchical splits, it successfully captured non-linear patterns, such as the premium price jump for properties in specific coastal coordinates. Its main advantage is interpretability, allowing us to visualize the exact decision rules.
     
-    \item \textbf{Random Forest Regressor (RMSE: 129.70, MAPE: 31.77\%):} This ensemble method achieved the best performance, reducing the average percentage error to nearly 30\%. By averaging predictions from multiple trees, it smoothed out the variance and overfitting often seen in single decision trees. It proved to be the most robust model for this dataset, effectively handling the high variance in Airbnb pricing.
+    \item \textbf{Random Forest Regressor (RMSE: 129.70, MAPE: 31.77\%):} This ensemble method achieved the best performance, reducing the average percentage error to nearly 30\%. The tight clustering of predictions around the perfect fit line in Fig.~\ref{fig:rf_reg} demonstrates how averaging predictions from multiple trees smoothed out the variance and overfitting often seen in single decision trees. It proved to be the most robust model for this dataset.
 \end{itemize}
 
 \textbf{Tree Structure Interpretation:}
@@ -1104,8 +1101,7 @@ The visualized Decision Tree (Fig.~\ref{fig:dt_reg_viz}) provides a clear hierar
 The Random Forest feature importance plot (Fig.~\ref{fig:feat_imp}) corroborates the Decision Tree findings, identifying \texttt{bathrooms}, \texttt{accommodates}, and \texttt{longitude} as the top predictors of price.
 
 
-\subsection{Source}
-The dataset is from Inside Airbnb, Los Angeles, California (September 04, 2024).
+
 % conference papers do not normally have an appendix
 
 % trigger a \newpage just before the given reference
