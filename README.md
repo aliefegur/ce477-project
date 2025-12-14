@@ -3,8 +3,8 @@
 ## Project Members
 - Ali Efe GÜR
 - Deniz Ege MEMETOĞLU
-- Yaren GÜRBÜZ
 - Mehmet Şakir ŞEKER
+- ~~Yaren GÜRBÜZ (left the island)~~
 
 ## Project Dataset
 Los Angeles Airbnb Data (June 2025) used as dataset in the project.

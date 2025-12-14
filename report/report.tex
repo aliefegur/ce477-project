@@ -898,6 +898,8 @@ A three-dimensional PCA projection was also produced to better capture the varia
 
 The 3D PCA visualization in Figure~\ref{fig:pca_3d} further highlights the compact cluster of typical listings and a small number of dispersed points representing distinct property profiles or extreme feature values.
 
+The extracted principal components were not used as a standalone representation; instead, they were combined with the original standardized features to enrich the feature space for tree-based classification models.
+
 Overall, PCA successfully compresses the multidimensional dataset into a smaller number of uncorrelated components, providing an interpretable low-dimensional representation suitable for exploratory visualization and clustering.
 
 \subsection{Data Augmentation}
@@ -926,16 +928,16 @@ This strategy increases variability while maintaining the original data manifold
 % ===============================
 
 \section{Classification}
-In this section, we aimed to predict the \texttt{Price Range} of a listing. The continuous \texttt{Price} variable was discretized into three classes: \textbf{Low}, \textbf{Medium}, and \textbf{High}, using quantile binning to ensure balanced classes.
+In this section, we aimed to predict the \emph{price range} of a listing. The continuous \emph{price} variable was discretized into three classes: \textbf{Low}, \textbf{Medium}, and \textbf{High}, using quantile binning to ensure balanced classes. The ranges of the classes are \newline \emph{[5, 133), [133, 185), [185, 56425]} respectively.
 
 \subsection{Experimental Setup}
 We employed three classification algorithms:
 \begin{enumerate}
     \item \textbf{Decision Tree Classifier:} For interpretability and non-linear decision boundaries.
     \item \textbf{K-Nearest Neighbors (KNN):} A distance-based classifier.
-    \item \textbf{Random Forest Classifier:} An ensemble method to improve robustness and accuracy.
+    \item \textbf{Random Forest Classifier:} An ensemble method to improve robustness and accuracy. 100 estimators have been used for tuning.
 \end{enumerate}
-The dataset was split into 80\% training and 20\% testing. We used \texttt{GridSearchCV} to optimize hyperparameters for Decision Tree (max\_depth) and KNN (n\_neighbors).
+The dataset was split into 80\% training and 20\% testing. We used \emph{Grid Search Algorithm} to optimize hyperparameters for Decision Tree and KNN.
 
 \subsection{Results and Evaluation}
 The accuracy of each model on the test set is visualized in Fig.~\ref{fig:class_comparison} and detailed in Table~\ref{tab:class_results}:
@@ -1055,9 +1057,6 @@ Random Forest & 129.70 & 31.77\% \\
     \caption{Random Forest Regression: Actual vs. Predicted Prices. This model shows the tightest clustering around the perfect fit line.}
     \label{fig:rf_reg}
 \end{figure}
-
-\subsection{Visualizations}
-We also visualized the structure of the learned Decision Tree and the Feature Importances from the Random Forest model.
 
 \begin{figure}[h]
     \centering

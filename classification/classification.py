@@ -27,9 +27,11 @@ df = df.dropna(subset=['price'])
 
 # Fiyatı 3 sınıfa bölüyoruz: Low, Medium, High
 try:
-    df['price_range'] = pd.qcut(df['price'], q=3, labels=['Low', 'Medium', 'High'])
+    df['price_range'], bins = pd.qcut(df['price'], q=3, labels=['Low', 'Medium', 'High'], retbins=True)
 except ValueError:
-    df['price_range'] = pd.cut(df['price'], bins=3, labels=['Low', 'Medium', 'High'])
+    df['price_range'], bins = pd.cut(df['price'], bins=3, labels=['Low', 'Medium', 'High'], retbins=True)
+
+print(f"Price ranges: {bins}")
 
 # Gereksiz sütunları temizleme
 cols_to_drop = [col for col in df.columns if 'price' in col and col != 'price_range']
@@ -108,6 +110,10 @@ for name, mp in models_params.items():
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, f'confusion_matrix_{name.replace(" ", "_").lower()}.png'))
     plt.close()
+
+n_estimators_count = best_estimators["Random Forest"].n_estimators
+
+print(f"Best number of estimators: {n_estimators_count}")
 
 # 4. Visualizations
 
