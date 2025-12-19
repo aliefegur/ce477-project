@@ -1,0 +1,17 @@
+PARTITIONING (K-MEANS)
+Cluster Sizes: {1: 31195, 2: 9656, 0: 4682}
+Cluster Centroids (PC1, PC2, PC3):
+[[-0.78340345  1.59344761  0.75463835]
+ [-0.77360665 -0.25747961 -0.11561198]
+ [ 2.88477232  0.06102825  0.00841456]]
+
+HIERARCHICAL CLUSTERING
+Single and Complete linkage applied to a sample of 50 instances for visualization.
+
+DENSITY-BASED CLUSTERING (DBSCAN)
+Cluster Sizes (Note: -1 is noise): {0: 44603, -1: 793, 2: 37, 4: 18, 1: 16, 6: 13, 3: 12, 8: 12, 9: 10, 5: 10, 7: 9}
+
+DISCUSSIONS
+1. K-Means produced 3 distinct partitions. The centroids represent the average profile of listings in each group based on primary variances like price and capacity.
+2. Single linkage in hierarchical clustering tends to produce 'chaining' effects, while complete linkage creates more compact, spherical clusters.
+3. DBSCAN identified dense regions and flagged outliers as noise (-1). The large count in cluster 0 suggests a high concentration of similar standard listings, while noise points represent unique or extreme property profiles.

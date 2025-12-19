@@ -653,7 +653,7 @@ Since the dataset was raw and unstructured, a comprehensive preprocessing pipeli
 The following steps summarize the applied data cleaning and transformation procedures:
 
 \begin{itemize}
-    \item \textbf{Correlation Matrix:} A correlation matrix was computed to examine linear relationships among numerical variables. Highly correlated features were identified to detect potential multicollinearity and guide feature reduction decisions.
+    \item \textbf{Correlation Matrix:} A correlation matrix was computed to examine linear relationships among numerical variables. Highly correlated features were identified to detect potential high correlation between features and guide feature reduction decisions.
     \item \textbf{Attribute Selection:} Feature relevance was assessed using statistical and domain-based criteria to retain attributes that contribute most to predictive or explanatory power, while eliminating redundant or noisy variables.
     \item \textbf{Discretization:} Continuous numerical variables were converted into ordinal categorical bins (e.g., rating intervals or price ranges) to facilitate interpretability and enable certain algorithms that require discrete input features.
     \item \textbf{Normalization and Standardization:} Numerical attributes were rescaled to ensure comparability across different ranges. Min–Max normalization was applied where relative scale mattered, and Z-score standardization was employed for distance-based models.
@@ -915,7 +915,7 @@ For each synthetic listing (10\% of the dataset), a base record was sampled and 
 Proportional Gaussian noise ($\pm$5\%) was added to continuous variables of both the original and synthetic records, followed by clipping to realistic bounds (e.g., ratings in [0,5], response rate in [0,100], availability in [0,365]). Given the original dataset size of 45,533 records, and the generation of 10\% synthetic samples, the final augmented dataset consists of the noisy original records and the noisy synthetic records (approximately 4,553 new samples), resulting in a total size of roughly 50,086 records to ensure robust model training.
 
 \paragraph{Rationale and safeguards}
-This strategy increases variability while maintaining the original data manifold. Median imputation and standardization avoid bias from missingness and scale differences; rounding/clipping enforce semantic validity; locality–preserving coordinate noise limits geographic drift. In model training, scaling and imputation should be fitted on the training split only to prevent information leakage.
+This strategy increases variability while maintaining the original structure/shape of the data. Median imputation and standardization avoid bias from missingness and scale differences; rounding/clipping enforce semantic validity; locality–preserving coordinate noise limits geographic drift. In model training, scaling and imputation should be fitted on the training split only to prevent information leakage.
 
 % ===============================
 % CLASSIFICATION SECTION
@@ -995,6 +995,7 @@ The classification task aimed to categorize listings into 'Low', 'Medium', and '
 
 \textbf{Error Analysis:}
 The Confusion Matrix for the best model (Random Forest, Fig.~\ref{fig:cm_rf}) shows that the majority of misclassifications occur between adjacent classes (e.g., predicting 'Medium' when the true class is 'Low'). Very few errors occur between 'Low' and 'High', indicating that the model has successfully learned the fundamental distinction between budget and luxury listings.
+
 
 % ===============================
 % REGRESSION SECTION
@@ -1092,6 +1093,114 @@ The visualized Decision Tree (Fig.~\ref{fig:dt_reg_viz}) provides a clear hierar
 
 \textbf{Feature Importance:}
 The Random Forest feature importance plot (Fig.~\ref{fig:feat_imp}) corroborates the Decision Tree findings, identifying \texttt{bathrooms}, \texttt{accommodates}, and \texttt{longitude} as the top predictors of price.
+% ===============================
+% CLUSTERING SECTION
+% ===============================
+
+\section{Clustering}
+In this section, we apply three distinct clustering paradigms—partitioning, hierarchical, and density-based—to identify natural groupings within the Airbnb dataset. The analysis was performed on the principal components (PCA) to ensure computational efficiency and focus on the most significant variance drivers.
+
+\subsection{Partitioning Clustering (K-Means)}
+We applied the K-Means algorithm with $k=3$, determined by previous elbow-method analysis. This algorithm partitions the data into non-overlapping subgroups by minimizing the distance between points and their respective centroids.
+
+
+
+\paragraph{Cluster Sizes and Centroids}
+The algorithm identified three clusters of varying sizes, as detailed in Table~\ref{tab:kmeans_sizes}. The cluster centroids in the PCA-reduced space (PC1, PC2, PC3) are shown in Table~\ref{tab:kmeans_centroids}.
+
+\begin{table}[h]
+\centering
+\caption{K-Means Cluster Sizes}
+\label{tab:kmeans_sizes}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Cluster ID} & 0 & 1 & 2 \\ \hline
+\textbf{Size} & 4,682 & 31,195 & 9,656 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{K-Means Cluster Centroids (PCA Space)}
+\label{tab:kmeans_centroids}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Cluster} & \textbf{PC1} & \textbf{PC2} & \textbf{PC3} \\ \hline
+0 & -0.7834 & 1.5934 & 0.7546 \\ \hline
+1 & -0.7736 & -0.2575 & -0.1156 \\ \hline
+2 & 2.8848 & 0.0610 & 0.0084 \\ \hline
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/kmeans_clusters.png}
+    \caption{K-Means Clustering (PC1 vs PC2). The red 'X' markers indicate the calculated centroids for the three clusters.}
+    \label{fig:kmeans_plot}
+\end{figure}
+
+As visualized in Fig.~\ref{fig:kmeans_plot}, Cluster 1 represents the bulk of standard listings, while Cluster 2 extends toward higher PC1 values, likely representing properties with higher capacity or price.
+
+\subsection{Hierarchical Clustering}
+Hierarchical clustering was applied to a representative sample of 50 instances to allow for dendrogram visualization. We compared two linkage methods:
+\begin{itemize}
+    \item \textbf{Single Linkage:} Measures the minimum distance between clusters.
+    \item \textbf{Complete Linkage:} Measures the maximum distance between clusters.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/dendrogram_single.png}
+    \caption{Hierarchical Dendrogram (Single Linkage). Note the 'chaining' effect where instances are merged one by one.}
+    \label{fig:dendro_single}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/dendrogram_complete.png}
+    \caption{Hierarchical Dendrogram (Complete Linkage). This method produces more balanced, compact sub-clusters.}
+    \label{fig:dendro_complete}
+\end{figure}
+
+The single linkage dendrogram (Fig.~\ref{fig:dendro_single}) shows a distinct chaining effect, typical for datasets with closely packed points. In contrast, the complete linkage (Fig.~\ref{fig:dendro_complete}) provides a more structured hierarchy, making it easier to identify distinct tiers of properties even within a small sample.
+
+\subsection{Density-Based Clustering (DBSCAN)}
+DBSCAN was employed to find clusters of arbitrary shape and, crucially, to identify outliers (noise). Unlike K-Means, DBSCAN does not require the number of clusters as an input.
+
+
+
+\paragraph{Results}
+The algorithm identified one massive primary cluster (Cluster 0) and several very small micro-clusters. Most importantly, it flagged 793 instances as noise (labeled as -1).
+
+\begin{table}[h]
+\centering
+\caption{DBSCAN Cluster Distributions (Top 5)}
+\label{tab:dbscan_sizes}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Cluster ID} & 0 & -1 (Noise) & 2 & 4 & 1 \\ \hline
+\textbf{Size} & 44,603 & 793 & 37 & 18 & 16 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/dbscan_clusters.png}
+    \caption{DBSCAN Clustering. The blue points (-1) represent noise/outliers found primarily at the extreme ranges of the PC axes.}
+    \label{fig:dbscan_plot}
+\end{figure}
+
+The visualization in Fig.~\ref{fig:dbscan_plot} shows that while the majority of the Los Angeles market is extremely homogeneous (the dense orange mass), there are significant outliers—likely high-luxury villas or unique stays—that do not fit the standard profile.
+
+\subsection{Discussion of Clustering Findings}
+The comparative analysis of these algorithms provides the following insights:
+\begin{enumerate}
+    \item \textbf{Partitioning vs. Density:} K-Means successfully forced a 3-way partition that is useful for general marketing tiers (Budget, Mid-range, Premium). However, DBSCAN revealed that the "Budget" and "Mid-range" sectors are actually part of a single high-density continuum, while the true outliers are rare and distinct.
+    \item \textbf{Linkage Behavior:} The hierarchical analysis confirmed that Airbnb listings are highly similar at a local level (chaining in single linkage), but can be organized into a taxonomy based on maximum differences (complete linkage).
+    \item \textbf{Outlier Confirmation:} The 793 noise points identified by DBSCAN align with the high-variance listings observed in our previous scatter plots and regression analysis, confirming that a small percentage of the LA market operates under different pricing dynamics than the rest.
+\end{enumerate}
 
 
 
