@@ -314,6 +314,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{cleveref}
 
 \begin{document}
 %
@@ -391,8 +392,7 @@ Our code for this project is available at \footnote{https://github.com/aliefegur
 
 % no keywords
 
-
-
+\tableofcontents
 
 % For peer review papers, you can put extra information on the cover
 % page as needed:
@@ -532,7 +532,7 @@ The dataset was downloaded from Kaggle and contains raw Airbnb listing data. It 
 
 \noindent
 The first five rows of the dataset include typical attributes such as:
-\texttt{Id}, \texttt{Name}, \texttt{Host Id}, \texttt{Host Name}, \texttt{Host Since}, \texttt{Host Response Time}, \texttt{Host Response Rate}, and more.
+\emph{Id}, \emph{Name}, \emph{Host Id}, \emph{Host Name}, \emph{Host Since}, \emph{Host Response Time}, \emph{Host Response Rate}, and more.
 
 \subsection{Missing Values}
 
@@ -565,7 +565,7 @@ Name & 1 \\
 
 \subsection{Ordinal Attributes Visualization}
 
-We identified \texttt{Host Response Time} and \texttt{Review Scores Rating} as ordinal attributes.
+We identified \emph{Host Response Time} and \emph{Review Scores Rating} as ordinal attributes.
 
 \begin{figure}[!t]
     \centering
@@ -598,7 +598,7 @@ The most frequent values (modes) for selected categorical attributes are as foll
 
 \subsection{Scatterplot Analysis}
 
-To explore the relationships among key numerical variables, several scatterplots were generated using Python’s \texttt{seaborn} and \texttt{matplotlib} libraries. The preprocessing ensured numeric conversion of relevant columns such as \texttt{price}, \texttt{Review Scores Rating}, and \texttt{Accommodates}, followed by outlier handling and ratio computation (\texttt{Daily Price = Price / Minimum Nights}).
+To explore the relationships among key numerical variables, several scatterplots were generated using Python’s \emph{seaborn} and \emph{matplotlib} libraries. The preprocessing ensured numeric conversion of relevant columns such as \emph{price}, \emph{Review Scores Rating}, and \emph{Accommodates}, followed by outlier handling and ratio computation (\emph{Daily Price = Price / Minimum Nights}).
 
 \begin{figure}[h]
     \centering
@@ -679,7 +679,7 @@ After preprocessing, the cleaned dataset was used for visualization, unsupervise
 
 The correlation matrix illustrates the pairwise linear relationships between all numerical variables in the dataset. Each cell represents a Pearson correlation coefficient, ranging from $-1$ (perfect negative) to $+1$ (perfect positive). Red hues denote positive correlations, while blue hues represent negative ones.  
 
-As seen in Figure~\ref{fig:correlation_matrix}, attributes such as \texttt{Bedrooms}, \texttt{Beds}, and \texttt{Bathrooms} exhibit strong positive correlations, suggesting that listings with more rooms tend to accommodate more guests. In contrast, variables like \texttt{Price} and \texttt{Review Scores Rating} show weaker relationships with other attributes, implying they are influenced by additional factors beyond numerical characteristics.  
+As seen in Figure~\ref{fig:correlation_matrix}, attributes such as \emph{Bedrooms}, \emph{Beds}, and \emph{Bathrooms} exhibit strong positive correlations, suggesting that listings with more rooms tend to accommodate more guests. In contrast, variables like \emph{Price} and \emph{Review Scores Rating} show weaker relationships with other attributes, implying they are influenced by additional factors beyond numerical characteristics.  
 
 This analysis provides a foundation for detecting redundant features and understanding interdependencies among variables, which is essential for feature selection and model preparation.
 
@@ -692,25 +692,25 @@ This analysis provides a foundation for detecting redundant features and underst
     \label{fig:corr_selected}
 \end{figure}
 
-In this step, attributes that do not contribute meaningful information to the analysis were excluded. Fields such as \texttt{Id}, \texttt{Name}, \texttt{Host Id}, \texttt{Host Since}, and \texttt{License} were removed because they act as identifiers or administrative data rather than analytical variables.  
+In this step, attributes that do not contribute meaningful information to the analysis were excluded. Fields such as \emph{Id}, \emph{Name}, \emph{Host Id}, \emph{Host Since}, and \emph{License} were removed because they act as identifiers or administrative data rather than analytical variables.  
 
-The selected features were limited to numerical and relevant attributes: \texttt{Price}, \texttt{Latitude}, \texttt{Longitude}, \texttt{Accommodates}, \texttt{Bathrooms}, \texttt{Bedrooms}, \texttt{Beds}, \texttt{Minimum Nights}, \texttt{Availability 365}, \texttt{Number of Reviews}, \texttt{Review Scores Rating}, and \texttt{Host Response Rate}. These attributes reflect spatial, structural, and performance-related aspects of the listings.  
+The selected features were limited to numerical and relevant attributes: \emph{Price}, \emph{Latitude}, \emph{Longitude}, \emph{Accommodates}, \emph{Bathrooms}, \emph{Bedrooms}, \emph{Beds}, \emph{Minimum Nights}, \emph{Availability 365}, \emph{Number of Reviews}, \emph{Review Scores Rating}, and \emph{Host Response Rate}. These attributes reflect spatial, structural, and performance-related aspects of the listings.  
 
 As shown in Figure~\ref{fig:corr_selected}, the strongest correlations occur between the following attribute pairs:
 \begin{enumerate}
-    \item \texttt{Accommodates} – \texttt{Bedrooms}
-    \item \texttt{Accommodates} – \texttt{Beds}
-    \item \texttt{Bedrooms} – \texttt{Beds}
-    \item \texttt{Bathrooms} – \texttt{Bedrooms}
-    \item \texttt{Accommodates} – \texttt{Bathrooms}
-    \item \texttt{Bathrooms} – \texttt{Beds}
+    \item \emph{Accommodates} – \emph{Bedrooms}
+    \item \emph{Accommodates} – \emph{Beds}
+    \item \emph{Bedrooms} – \emph{Beds}
+    \item \emph{Bathrooms} – \emph{Bedrooms}
+    \item \emph{Accommodates} – \emph{Bathrooms}
+    \item \emph{Bathrooms} – \emph{Beds}
 \end{enumerate}
 
 These strong relationships highlight multicollinearity among capacity-related features. Such insights are essential for subsequent dimensionality reduction and feature engineering processes, ensuring that redundant variables are properly handled in later modeling steps.
 
 \subsection{Discretization}
 
-In this step, continuous numerical attributes were transformed into discrete categorical intervals (bins) to improve interpretability and facilitate later analyses such as clustering or rule-based modeling. Before discretization, all selected attributes were converted to numeric types, missing values were imputed using median-based strategies, and the \texttt{Host Response Rate} column was rescaled to a 0–100 range when necessary.
+In this step, continuous numerical attributes were transformed into discrete categorical intervals (bins) to improve interpretability and facilitate later analyses such as clustering or rule-based modeling. Before discretization, all selected attributes were converted to numeric types, missing values were imputed using median-based strategies, and the \emph{Host Response Rate} column was rescaled to a 0–100 range when necessary.
 
 \begin{table}[!t]
 \centering
@@ -720,16 +720,16 @@ In this step, continuous numerical attributes were transformed into discrete cat
     \begin{tabular}{|l|l|}
     \hline
     \textbf{Attribute} & \textbf{Bins (labels)} \\ \hline
-    \texttt{Price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
-    \texttt{Accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
-    \texttt{Bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
-    \texttt{Beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
-    \texttt{Bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
-    \texttt{Minimum Nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
-    \texttt{Availability 365} & 0--30, 31--180, 181--365 \\ \hline
-    \texttt{Number of Reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
-    \texttt{Review Scores Rating} & \textless 2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
-    \texttt{Host Response Rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
+    \emph{Price} & 0--50, 51--100, 101--200, 201--500, 501--1000, 1001--5000, 5000+ \\ \hline
+    \emph{Accommodates} & 1, 2, 3, 4, 5--6, 7--8, 9+ \\ \hline
+    \emph{Bedrooms} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+    \emph{Beds} & 0, 1, 2, 3, 4, 5--10, 10+ \\ \hline
+    \emph{Bathrooms} & 0--1, 2, 3, 4, 5, 6--10, 10+ \\ \hline
+    \emph{Minimum Nights} & 0--1, 2--3, 4--7, 8--14, 15--30, 31--90, 91--365, 365+ \\ \hline
+    \emph{Availability 365} & 0--30, 31--180, 181--365 \\ \hline
+    \emph{Number of Reviews} & 0, 1--5, 6--10, 11--50, 51--200, 201--1000, 1000+ \\ \hline
+    \emph{Review Scores Rating} & \textless 2, 2--3, 3--4, 4--4.5, 4.5--5 \\ \hline
+    \emph{Host Response Rate} & 0--50, 51--80, 81--95, 96--100 \\ \hline
     \end{tabular}
 }
 \end{table}
@@ -813,7 +813,7 @@ This method preserves the relationships between values while compressing differe
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
-& \textbf{price\_norm} & \textbf{latitude\_norm} & \textbf{longitude\_norm} & \textbf{accommodates\_norm} & \textbf{bathrooms\_norm} & \textbf{bedrooms\_norm} & \textbf{beds\_norm} & \textbf{minimum\_nights\_norm} & \textbf{availability\_365\_norm} & \textbf{number\_of\_reviews\_norm} & \textbf{review\_scores\_rating\_norm} \\
+& \textbf{Norm. Price} & \textbf{Norm. Latitude} & \textbf{Norm. Longtitude} & \textbf{Norm. Accommodates} & \textbf{Norm. Bathrooms} & \textbf{Norm. Badrooms} & \textbf{Norm. Beds} & \textbf{Norm. Minimum Nights} & \textbf{Norm. 365 Availability} & \textbf{Norm. Number of Reviews} & \textbf{Norm. Review Scores Rating} \\
 \hline
 0 & 0.006903 & 0.482930 & 0.381066 & 0.333333 & 0.06 & 0.06 & 0.06 & 0.025024 & 1.000000 & 0.000000 & 0.980 \\
 \hline
@@ -833,18 +833,18 @@ These transformations ensure that variables with different units or ranges contr
 
 \subsection{One-Hot Encoding}
 
-After discretization, categorical representations were created for the selected numerical attributes. In particular, the variable \texttt{price\_bin} was chosen as a representative feature to encode price ranges into binary indicator columns using the one-hot encoding method.  
+After discretization, categorical representations were created for the selected numerical attributes. In particular, the variable \emph{price bin} was chosen as a representative feature to encode price ranges into binary indicator columns using the one-hot encoding method.  
 
 Each possible price interval (e.g., 0–50, 51–100, 101–200, etc.) was transformed into a separate column taking a value of 1 (True) when a listing belonged to that range and 0 (False) otherwise. This transformation allows categorical data to be represented numerically without imposing any ordinal relationship between categories.
 
 \begin{table}[h]
 \centering
-\caption{One-hot encoded representation of the \texttt{price\_bin} attribute.}
+\caption{One-hot encoded representation of the \emph{price bin} attribute.}
 \label{tab:one_hot_price}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
 \hline
-& \textbf{price\_std} & \textbf{price\_norm} & \textbf{price\_0-50} & \textbf{price\_51-100} & \textbf{price\_101-200} & \textbf{price\_201-500} & \textbf{price\_501-1000} & \textbf{price\_1001-5000} & \textbf{price\_5000+} \\
+& \textbf{Std. Price} & \textbf{Norm. Price} & \textbf{Price 0-50} & \textbf{Price 51-100} & \textbf{Price 101-200} & \textbf{Price 201-500} & \textbf{Price 501-1000} & \textbf{Price 1001-5000} & \textbf{Price 5000+} \\
 \hline
 0 & 0.206208 & 0.006983 & False & False & False & True & False & False & False \\
 \hline
@@ -861,7 +861,7 @@ Each possible price interval (e.g., 0–50, 51–100, 101–200, etc.) was trans
 \end{table}
 
 
-As shown in Table~\ref{tab:one_hot_price}, this encoding expands the single \texttt{price\_bin} column into multiple binary features such as \texttt{price\_0\_50}, \texttt{price\_51\_100}, and \texttt{price\_201\_500}.  
+As shown in Table~\ref{tab:one_hot_price}, this encoding expands the single \emph{price bin} column into multiple binary features such as \emph{price 0-50}, \emph{price 51-100}, and \emph{price 201-500}.  
 This process enables machine learning models to process categorical price data effectively while preserving the interpretability of price ranges.
 
 \subsection{Principal Component Analysis (PCA)}
@@ -931,6 +931,8 @@ We employed three classification algorithms:
     \item \textbf{K-Nearest Neighbors (KNN):} A distance-based classifier.
     \item \textbf{Random Forest Classifier:} An ensemble method to improve robustness and accuracy. 100 estimators have been used for tuning.
 \end{enumerate}
+The balance between model complexity and generalization is a fundamental challenge in statistical learning \cite{hastie2009elements}.
+
 The dataset was split into 80\% training and 20\% testing. We used \emph{Grid Search Algorithm} to optimize hyperparameters for Decision Tree and KNN.
 
 \subsection{Results and Evaluation}
@@ -987,8 +989,8 @@ The classification task aimed to categorize listings into 'Low', 'Medium', and '
     \item \textbf{Decision Tree (76.93\%):} While performing well, it is slightly less accurate than the Random Forest. However, its main advantage is interpretability. The tree visualization (Fig.~\ref{fig:dt_viz}) shows that the model relies heavily on \textbf{Principal Components (PC1)} and \textbf{Accommodates} for the initial splits.
     \begin{itemize}
         \item \textbf{Root Split (PC1):} The primary decision is based on the first Principal Component (PC1 $\le$ 0.11). Since PC1 often captures the largest variance in the data (likely a combination of price-related features), this acts as a high-level filter.
-        \item \textbf{Capacity Influence:} For instances with lower PC1 scores, the model splits on \texttt{accommodates\_std}. If accommodation capacity is very low ($\le$ -0.71 standardized), the model directly predicts \textbf{Class 0 (Low Price)}. This confirms that small, budget-friendly units are easily identifiable.
-        \item \textbf{Availability Influence:} On the other branch, \texttt{availability\_365} becomes a factor, suggesting that listing availability also correlates with price tiers (perhaps distinguishing between full-time rentals and occasional shares).
+        \item \textbf{Capacity Influence:} For instances with lower PC1 scores, the model splits on \emph{std. accommodates}. If accommodation capacity is very low ($\le$ -0.71 standardized), the model directly predicts \textbf{Class 0 (Low Price)}. This confirms that small, budget-friendly units are easily identifiable.
+        \item \textbf{Availability Influence:} On the other branch, \emph{365 availability} becomes a factor, suggesting that listing availability also correlates with price tiers (perhaps distinguishing between full-time rentals and occasional shares).
     \end{itemize}
     \item \textbf{KNN (62.13\%):} The K-Nearest Neighbors algorithm performed the poorest. This is likely due to the "curse of dimensionality," where distance metrics become less meaningful in high-dimensional spaces (50+ features after encoding). Additionally, KNN is sensitive to noisy data and irrelevant features.
 \end{itemize}
@@ -1002,10 +1004,10 @@ The Confusion Matrix for the best model (Random Forest, Fig.~\ref{fig:cm_rf}) sh
 % ===============================
 
 \section{Regression}
-In this section, we applied regression algorithms to predict the continuous variable \texttt{Price}. The goal was to estimate the daily rental price of a listing based on its features.
+In this section, we applied regression algorithms to predict the continuous variable \emph{Price}. The goal was to estimate the daily rental price of a listing based on its features.
 
 \subsection{Experimental Setup}
-We selected \texttt{Price} as the target variable. To ensure robust modeling and interpretable results, we removed extreme outliers (prices in the top 1\%, $>$ \$2200). The dataset was split into training (80\%) and testing (20\%) sets. We implemented two regression models:
+We selected \emph{Price} as the target variable. To ensure robust modeling and interpretable results, we removed extreme outliers (prices in the top 1\%, $>$ \$2200). The dataset was split into training (80\%) and testing (20\%) sets. We implemented two regression models:
 \begin{enumerate}
     \item \textbf{Linear Regression:} A baseline model to establish linear relationships.
     \item \textbf{Decision Tree Regressor:} A non-linear model capable of capturing more complex patterns.
@@ -1082,26 +1084,26 @@ The regression analysis highlights the challenges in predicting Airbnb prices du
 \textbf{Tree Structure Interpretation:}
 The visualized Decision Tree (Fig.~\ref{fig:dt_reg_viz}) provides a clear hierarchy of price determinants, which we can interpret with geographical context:
 \begin{itemize}
-    \item \textbf{Primary Split (Bathrooms):} The root node splits based on \texttt{bathrooms} $\le$ 3.25. This confirms that property size/luxury level is the primary price driver.
-    \item \textbf{Location Effect (Longitude):} For standard listings (Bathrooms $\le$ 3.25), the tree frequently splits on \texttt{longitude} around -118.32.
+    \item \textbf{Primary Split (Bathrooms):} The root node splits based on \emph{bathrooms} $\le$ 3.25. This confirms that property size/luxury level is the primary price driver.
+    \item \textbf{Location Effect (Longitude):} For standard listings (Bathrooms $\le$ 3.25), the tree frequently splits on \emph{longitude} around -118.32.
     \begin{itemize}
-        \item \textbf{West LA (Longitude $\le$ -118.32):} Listings in the western part of the city (likely Santa Monica, Beverly Hills) command significantly higher prices (e.g., \~\$386 vs \~\$150 for small units).
+        \item \textbf{West LA (Longitude $\le$ -118.32):} Listings in the western part of the city (likely Santa Monica, Beverly Hills) command significantly higher prices (e.g., \$386 vs \$150 for small units).
         \item \textbf{East LA (Longitude $>$ -118.32):} Listings in the eastern part (Downtown, etc.) are generally more affordable.
     \end{itemize}
     \item \textbf{Luxury Listings:} For properties with $>$ 3.25 bathrooms, the price difference is even more pronounced, with prime western locations reaching much higher valuations.
 \end{itemize}
 
 \textbf{Feature Importance:}
-The Random Forest feature importance plot (Fig.~\ref{fig:feat_imp}) corroborates the Decision Tree findings, identifying \texttt{bathrooms}, \texttt{accommodates}, and \texttt{longitude} as the top predictors of price.
+The Random Forest feature importance plot (Fig.~\ref{fig:feat_imp}) corroborates the Decision Tree findings, identifying \emph{bathrooms}, \emph{accommodates}, and \emph{longitude} as the top predictors of price.
 % ===============================
 % CLUSTERING SECTION
 % ===============================
 
 \section{Clustering}
-In this section, we apply three distinct clustering paradigms—partitioning, hierarchical, and density-based—to identify natural groupings within the Airbnb dataset. The analysis was performed on the principal components (PCA) to ensure computational efficiency and focus on the most significant variance drivers.
+In this section, we apply three distinct clustering paradigms partitioning, hierarchical, and density-based to identify natural groupings within the Airbnb dataset. The analysis was performed on the principal components (PCA) to ensure computational efficiency and focus on the most significant variance drivers.
 
 \subsection{Partitioning Clustering (K-Means)}
-We applied the K-Means algorithm with $k=3$, determined by previous elbow-method analysis. This algorithm partitions the data into non-overlapping subgroups by minimizing the distance between points and their respective centroids.
+We applied the K-Means algorithm with $k=3$, determined by previous elbow-method analysis. This algorithm partitions the data into non-overlapping subgroups by minimizing the distance between points and their respective centroids partitioning the dataset into K distinct clusters based on feature similarity \cite{han2011data}.
 
 
 
@@ -1123,7 +1125,6 @@ The algorithm identified three clusters of varying sizes, as detailed in Table~\
 \centering
 \caption{K-Means Cluster Centroids (PCA Space)}
 \label{tab:kmeans_centroids}
-\resizebox{\columnwidth}{!}{%
 \begin{tabular}{|c|c|c|c|}
 \hline
 \textbf{Cluster} & \textbf{PC1} & \textbf{PC2} & \textbf{PC3} \\ \hline
@@ -1131,7 +1132,6 @@ The algorithm identified three clusters of varying sizes, as detailed in Table~\
 1 & -0.7736 & -0.2575 & -0.1156 \\ \hline
 2 & 2.8848 & 0.0610 & 0.0084 \\ \hline
 \end{tabular}
-}
 \end{table}
 
 \begin{figure}[h]
@@ -1167,7 +1167,7 @@ Hierarchical clustering was applied to a representative sample of 50 instances t
 The single linkage dendrogram (Fig.~\ref{fig:dendro_single}) shows a distinct chaining effect, typical for datasets with closely packed points. In contrast, the complete linkage (Fig.~\ref{fig:dendro_complete}) provides a more structured hierarchy, making it easier to identify distinct tiers of properties even within a small sample.
 
 \subsection{Density-Based Clustering (DBSCAN)}
-DBSCAN was employed to find clusters of arbitrary shape and, crucially, to identify outliers (noise). Unlike K-Means, DBSCAN does not require the number of clusters as an input.
+DBSCAN was employed to find clusters of arbitrary shape and, crucially, to identify outliers (noise). Unlike K-Means, DBSCAN is effective in identifying outliers and noise in spatial datasets \cite{ester1996dbscan}.
 
 
 
@@ -1192,7 +1192,7 @@ The algorithm identified one massive primary cluster (Cluster 0) and several ver
     \label{fig:dbscan_plot}
 \end{figure}
 
-The visualization in Fig.~\ref{fig:dbscan_plot} shows that while the majority of the Los Angeles market is extremely homogeneous (the dense orange mass), there are significant outliers—likely high-luxury villas or unique stays—that do not fit the standard profile.
+The visualization in Fig.~\ref{fig:dbscan_plot} shows that while the majority of the Los Angeles market is extremely homogeneous (the dense orange mass), there are significant outliers likely high-luxury villas or unique stays that do not fit the standard profile.
 
 \subsection{Discussion of Clustering Findings}
 The comparative analysis of these algorithms provides the following insights:
@@ -1279,9 +1279,110 @@ Rules with the highest Lift values are considered the most "interesting" because
 The mining results reveal several strategic insights into the Los Angeles housing market:
 \begin{itemize}
     \item \textbf{Market Segmentation:} There is a very strong association (Lift $\approx$ 4.7) between lower price ranges (\$51-100) and \textit{Private Rooms in Homes}. This confirms that private rooms are the dominant supply for the budget-conscious segment.
-    \item \textbf{Property-Room Consistency:} High-confidence rules ($1.00$) show perfect mappings between specific \texttt{Property Type} values (like Guesthouse or Entire Home) and their corresponding \texttt{Room Type} (Entire home/apt). This indicates high data quality and consistency in host listings.
+    \item \textbf{Property-Room Consistency:} High-confidence rules ($1.00$) show perfect mappings between specific \emph{Property Type} values (like Guesthouse or Entire Home) and their corresponding \emph{Room Type} (Entire home/apt). This indicates high data quality and consistency in host listings.
     \item \textbf{Common configurations:} The high support rules ($0.53$) reveal that the most frequent listing profile in LA consists of small units with 0-1 bathrooms and 0 bedrooms (studios), which typically have high positive reviews ($4.5-5.0$ rating).
 \end{itemize}
+
+\section{Ensemble Learning}
+In this section, we focused on ensemble learning techniques to predict the \emph{price range} of Airbnb listings. Ensemble methods combine multiple base models to improve predictive performance, robustness, and reduce overfitting. We discretized the continuous \emph{price} variable into bins: '0-50', '51-100', '101-200', '201-500', '501-1000', '1001-5000', '5000+' using predefined thresholds to create categorical price ranges.
+
+\subsection{Experimental Setup}
+We implemented two popular ensemble algorithms:
+\begin{enumerate}
+    \item \textbf{AdaBoost Classifier:} An adaptive boosting method that iteratively adjusts the weights of misclassified instances, using Decision Trees (max depth=1) as base estimators.
+    \item \textbf{Random Forest Classifier:} An ensemble of decision trees that builds multiple trees on random subsets of the data and features, averaging predictions to reduce variance. Random Forest builds multiple decision trees and merges them together to get a more accurate and stable prediction \cite{breiman2001random}.
+\end{enumerate}
+The dataset was split into 80\% training and 20\% testing sets. Hyperparameters were optimized using Grid Search Cross-Validation (CV=3):
+\begin{itemize}
+    \item AdaBoost: \emph{estimators} in \{50, 100, 200\}, \emph{learning rate} in \{0.1, 0.5, 1.0\}
+    \item Random Forest: \emph{estimators} in \{50, 100\}, \emph{max depth} in \{10, 20, None\}, \emph{min samples split} in \{2, 5\}
+\end{itemize}
+
+\subsection{Results and Evaluation}
+The models were evaluated using accuracy on the test set. The comparison is shown in Fig.~\ref{fig:ensemble_comparison}:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../ensemble_learning/ensemble_model_comparison.png}
+    \caption{Ensemble Learning Model Accuracy Comparison. Random Forest outperforms AdaBoost.}
+    \label{fig:ensemble_comparison}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Ensemble Learning Accuracy Results}
+\label{tab:ensemble_results}
+\resizebox{\columnwidth}{!}{
+    \begin{tabular}{|l|c|l|}
+    \hline
+    \textbf{Model} & \textbf{Accuracy} & \textbf{Best Parameters} \\
+    \hline
+    AdaBoost & 62.84\% & \emph{estimators}: 200, \emph{learning rate}: 0.5 \\
+    \hline
+    Random Forest & 76.15\% & \emph{estimators}: 100, \emph{maximum depth}: None, \emph{minimum samples split}: 2 \\
+    \hline
+    \end{tabular}
+}
+
+\end{table}
+
+Confusion matrices for both models are provided in \cref{fig:cm_adaboost,fig:cm_rf_ensemble}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{../ensemble_learning/confusion_matrix_AdaBoost.png}
+    \caption{Confusion Matrix for AdaBoost Classifier.}
+    \label{fig:cm_adaboost}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{../ensemble_learning/confusion_matrix_Random_Forest.png}
+    \caption{Confusion Matrix for Random Forest Classifier.}
+    \label{fig:cm_rf_ensemble}
+\end{figure}
+
+\subsection{Feature Importance Analysis}
+Feature importance provides insights into which attributes contribute most to the predictions.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../ensemble_learning/ada_boost_feature_importance.png}
+    \caption{Top 10 Feature Importance for AdaBoost. Shows weighted importance from base estimators.}
+    \label{fig:ada_feat_imp}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{../ensemble_learning/random_forest_feature_importance.png}
+    \caption{Top 10 Feature Importance for Random Forest. Based on Gini impurity reduction.}
+    \label{fig:rf_feat_imp}
+\end{figure}
+
+\subsection{Discussion}
+Ensemble learning demonstrated superior performance compared to single models by leveraging multiple weak learners.
+
+\textbf{Model Performance:}
+\begin{itemize}
+    \item \textbf{Random Forest (76.15\%):} Achieved the highest accuracy by averaging predictions from 100 trees, effectively reducing overfitting and variance. It is robust to noisy data and handles high-dimensional features well.
+    \item \textbf{AdaBoost (62.84\%):} Performed moderately, focusing on hard-to-classify instances through iterative weighting. However, it is more prone to overfitting on noisy data compared to Random Forest.
+\end{itemize}
+
+\textbf{Feature Insights:}
+Both models highlight similar top features, such as principal components (PC1, PC2, PC3), standardized attributes (e.g., \emph{standardized accomodates}, \emph{standardized bathrooms}), and cluster labels (\emph{kmeans cluster}, \emph{DBSCAN cluster}). This indicates that location-based and capacity-related features are key price determinants.
+
+\textbf{Advantages of Ensemble Methods:}
+Ensemble techniques like Random Forest provide better generalization and stability, making them suitable for complex datasets like Airbnb listings where individual models might overfit.
+
+\section{Conclusion}
+In order to examine the spatial and economic dynamics of the Los Angeles Airbnb market, this study offered a thorough end-to-end data science pipeline. We have identified the key factors influencing rental prices and neighborhood features by utilizing a variety of machine learning techniques, from preprocessing with PCA to sophisticated ensemble methods.
+
+Our results show that spatial features have strong predictive power, especially when they are refined using PCA. The classification analysis showed that ensemble techniques like Random Forest and AdaBoost offer better robustness and accuracy by successfully capturing non-linear relationships, whereas basic models like KNN struggle with high-dimensional sparsity (the "Curse of Dimensionality"). In particular, the Random Forest model performed better than the others, demonstrating its resilience to the noise present in actual urban data.
+
+Clustering algorithms offered profound insights into the internal structure of the city during the unsupervised learning phase. While DBSCAN's density-based method was crucial in separating outliers and specialized high-end listings that deviate from overall market trends, K-Means was successful in identifying three distinct market segments based on capacity and price. Additionally, the Apriori algorithm's association rule mining verified recurring patterns between listing attributes and property types, confirming the dataset's internal consistency.
+
+This study concludes that modeling complex urban housing markets requires an integrated approach that combines sophisticated ensemble learning, strategic dimensionality reduction, and rigorous preprocessing. By using temporal analysis to capture the seasonal variations of the Los Angeles rental landscape, future research could improve these insights even more.
+
 % conference papers do not normally have an appendix
 
 % trigger a \newpage just before the given reference
