@@ -1203,7 +1203,85 @@ The comparative analysis of these algorithms provides the following insights:
 \end{enumerate}
 
 
+% ===============================
+% ASSOCIATION RULE MINING SECTION
+% ===============================
 
+\section{Association Rule Mining}
+To discover hidden patterns and relationships between property attributes, we applied the Apriori algorithm. This technique identifies frequent itemsets and generates association rules that reveal how certain features (e.g., room type, price range, and capacity) tend to co-occur.
+
+\subsection{Experimental Setup}
+The mining process was conducted using the following thresholds:
+\begin{itemize}
+    \item \textbf{Minimum Support:} 0.05 (Listing frequency $\ge$ 5\%)
+    \item \textbf{Minimum Confidence:} 0.60 (Rule reliability $\ge$ 60\%)
+    \item \textbf{Minimum Lift:} 1.20 (Significant positive correlation)
+\end{itemize}
+The algorithm processed 45,533 listings and identified 3,275 frequent itemsets, resulting in 9,253 valid association rules. The distribution of itemset sizes is summarized in Table~\ref{tab:itemset_dist}.
+
+\begin{table}[h]
+\centering
+\caption{Itemset Size Distribution}
+\label{tab:itemset_dist}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Size} & 1 & 2 & 3 & 4 & 5 & 6+ \\ \hline
+\textbf{Count} & 38 & 285 & 797 & 1,034 & 733 & 388 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Rule Analysis and Visualization}
+We evaluated the generated rules using three primary metrics: support (frequency), confidence (reliability), and lift (strength of association). The statistical summary of these rules is provided in Table~\ref{tab:rule_stats}.
+
+\begin{table}[h]
+\centering
+\caption{Association Rule Statistics}
+\label{tab:rule_stats}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Metric} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} \\ \hline
+Support & 0.0500 & 0.5373 & 0.0814 & 0.0685 \\ \hline
+Confidence & 0.6000 & 1.0000 & 0.7834 & 0.7698 \\ \hline
+Lift & 1.20 & 4.74 & 1.76 & 1.61 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{./images/association_rules_distribution.png}
+    \caption{Distribution of Association Rules. High-lift rules (yellow) are concentrated in lower support ranges, indicating rare but strong specific patterns.}
+    \label{fig:association_scatter}
+\end{figure}
+
+The relationship between support and confidence is visualized in Fig.~\ref{fig:association_scatter}. The color gradient represents the Lift value. Most rules cluster in the low-support, mid-confidence region, while the most significant rules (highest lift) often involve very specific property configurations.
+
+\subsection{Top Interesting Rules}
+Rules with the highest Lift values are considered the most "interesting" because they represent associations that are far more likely to happen than by random chance. Table~\ref{tab:top_lift_rules} presents the top associations discovered.
+
+\begin{table}[h]
+\centering
+\caption{Top 5 Association Rules by Lift}
+\label{tab:top_lift_rules}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|p{4cm}|p{3cm}|c|c|}
+\hline
+\textbf{\#} & \textbf{Antecedent (IF)} & \textbf{Consequent (THEN)} & \textbf{Conf.} & \textbf{Lift} \\ \hline
+1 & Bedrooms Bin=0, Price=51-100, Private room & Private room in home & 0.607 & 4.74 \\ \hline
+2 & Price=51-100, Review Scores 4.5-5, Private room & Private room in home & 0.607 & 4.74 \\ \hline
+3 & Price=51-100, Private room & Private room in home & 0.603 & 4.71 \\ \hline
+4 & Accommodates Bin=4, Bathrooms Bin=2 & Entire home/apt, Bedrooms 1 & 0.849 & 4.58 \\ \hline
+5 & Bathrooms Bin=0-1, Private room in home & Private room, Bedrooms 0 & 0.902 & 4.53 \\ \hline
+\end{tabular}
+}
+\end{table}
+
+\subsection{Discussion}
+The mining results reveal several strategic insights into the Los Angeles housing market:
+\begin{itemize}
+    \item \textbf{Market Segmentation:} There is a very strong association (Lift $\approx$ 4.7) between lower price ranges (\$51-100) and \textit{Private Rooms in Homes}. This confirms that private rooms are the dominant supply for the budget-conscious segment.
+    \item \textbf{Property-Room Consistency:} High-confidence rules ($1.00$) show perfect mappings between specific \texttt{Property Type} values (like Guesthouse or Entire Home) and their corresponding \texttt{Room Type} (Entire home/apt). This indicates high data quality and consistency in host listings.
+    \item \textbf{Common configurations:} The high support rules ($0.53$) reveal that the most frequent listing profile in LA consists of small units with 0-1 bathrooms and 0 bedrooms (studios), which typically have high positive reviews ($4.5-5.0$ rating).
+\end{itemize}
 % conference papers do not normally have an appendix
 
 % trigger a \newpage just before the given reference

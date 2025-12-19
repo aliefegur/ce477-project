@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 from mlxtend.frequent_patterns import apriori, association_rules
 from mlxtend.preprocessing import TransactionEncoder
 
@@ -234,9 +235,25 @@ with open(OUTPUT_REPORT, 'w') as f:
 csv_path = "Association Mining/association-rules-results.csv"
 rules.to_csv(csv_path, index=False)
 
-print(f"Saved report: {OUTPUT_REPORT}")
-print(f"Saved CSV: {csv_path}")
-print()
+
+import os
+if not os.path.exists('images'):
+    os.makedirs('images')
+
+plt.figure(figsize=(10, 6))
+scatter = plt.scatter(rules['support'], rules['confidence'], 
+                     c=rules['lift'], cmap='viridis', alpha=0.6)
+plt.colorbar(scatter, label='Lift')
+plt.title('Association Rules: Support vs Confidence (Colored by Lift)')
+plt.xlabel('Support')
+plt.ylabel('Confidence')
+plt.grid(True, linestyle='--', alpha=0.5)
+
+plot_path = "images/association_rules_distribution.png"
+plt.savefig(plot_path)
+print(f"Saved PNG visualization: {plot_path}")
+
+
 print("="*80)
 print("DONE!")
 print("="*80)
